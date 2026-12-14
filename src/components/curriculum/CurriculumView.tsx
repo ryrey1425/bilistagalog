@@ -19,28 +19,40 @@ export const CurriculumView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-16">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <div className="text-[12px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
-            8 Units · 16 Lessons
+      {/* Editorial Header Banner */}
+      <section className="relative overflow-hidden rounded-[26px] bg-[#162733] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.1)] ring-1 ring-inset ring-black/10 sm:p-7 dark:ring-white/15">
+        <img
+          src="./art/hero-today.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,rgba(10,18,26,0.82)_0%,rgba(10,18,26,0.56)_55%,rgba(10,18,26,0.18)_100%)]"
+        />
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="text-[11px] font-semibold uppercase text-white/75">
+              8 Units · 16 Interactive Lessons
+            </div>
+            <h1 className="mt-1 text-[28px] font-bold leading-tight text-balance text-white sm:text-[34px]">
+              Tagalog Curriculum
+            </h1>
+            <p className="mt-1.5 max-w-xl text-[14px] text-pretty text-white/85">
+              Every unit is unlocked with deep linguistic explanations, stress pairs, and active typing drills.
+            </p>
           </div>
-          <h1 className="mt-0.5 text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
-            Lessons
-          </h1>
-          <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
-            All 8 units are unlocked. Go in order or jump straight to what you need today.
-          </p>
+          <button
+            type="button"
+            onClick={() => navigate('exams', 'exam-placement')}
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-[#1D1D1F] shadow-sm transition-transform hover:bg-white/90 active:scale-[0.98] sm:self-auto"
+          >
+            <ClipboardCheck className="size-4 text-[#0071E3]" />
+            Take Placement Test
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate('exams', 'exam-placement')}
-          className="apple-btn-secondary shrink-0 self-start sm:self-auto"
-        >
-          <ClipboardCheck className="size-4 text-[#0071E3] dark:text-[#409CFF]" />
-          Placement Test
-        </button>
-      </div>
+      </section>
 
       {/* Apple Books / Courses Style Unit Cards */}
       <div className="space-y-4">

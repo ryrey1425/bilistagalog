@@ -271,41 +271,53 @@ export const VoiceStudioView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <div className="text-[12px] font-semibold uppercase text-[#FF2D55]">
-            Turo ni Mahal
+      <section className="relative overflow-hidden rounded-[26px] bg-[#211A24] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.1)] ring-1 ring-inset ring-white/10 sm:p-7">
+        <img
+          src="./art/voice-studio.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,rgba(20,15,24,0.84)_0%,rgba(20,15,24,0.52)_55%,rgba(20,15,24,0.22)_100%)]"
+        />
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase text-[#FF6B8A]">
+              <Heart className="size-3.5 fill-current" /> Turo ni Mahal
+            </div>
+            <h1 className="mt-1 text-[28px] font-bold leading-tight text-balance text-white sm:text-[32px]">
+              Voice Notes Studio
+            </h1>
+            <p className="mt-1.5 max-w-xl text-[14px] text-pretty text-white/80">
+              Record phrases directly with the mic or upload voice memos. Any phrase saved here plays in her real voice throughout the app.
+            </p>
           </div>
-          <h1 className="mt-0.5 text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
-            Voice Notes
-          </h1>
-          <p className="mt-1 max-w-xl text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
-            Record phrases directly with the mic or upload voice memos. Any phrase saved here plays in her real voice throughout the app.
-          </p>
-        </div>
 
-        <div className="flex shrink-0 flex-wrap gap-2">
-          {mode === 'studio' ? (
-            <button
-              type="button"
-              disabled={voiceRecordings.length === 0}
-              onClick={startQuiz}
-              className="apple-btn-primary"
-            >
-              <Sparkles className="size-3.5" />
-              Listening Quiz ({voiceRecordings.length})
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setMode('studio')}
-              className="apple-btn-secondary"
-            >
-              Back to Recordings
-            </button>
-          )}
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {mode === 'studio' ? (
+              <button
+                type="button"
+                disabled={voiceRecordings.length === 0}
+                onClick={startQuiz}
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-[#1D1D1F] shadow-sm transition-transform hover:bg-white/90 active:scale-[0.98] disabled:opacity-45"
+              >
+                <Sparkles className="size-3.5 text-[#FF2D55]" />
+                Listening Quiz ({voiceRecordings.length})
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setMode('studio')}
+                className="rounded-full bg-white/15 px-4 py-2 text-[13px] font-semibold text-white backdrop-blur-md hover:bg-white/25"
+              >
+                Back to Recordings
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
 
       {mode === 'quiz' && (
         <section className="apple-card mx-auto max-w-2xl p-6">
