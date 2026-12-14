@@ -12,7 +12,22 @@
 
   body {
     @apply bg-ivory-50 font-sans text-[#1D1D1F] dark:bg-[#06070B] dark:text-[#F5F5F7];
+    -webkit-tap-highlight-color: transparent;
   }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Spatial ambient light canvas so Liquid Glass surfaces refract real luminance */

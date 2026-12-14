@@ -49,10 +49,11 @@ export const WordPopover: React.FC = () => {
   const { primary, rootEntry, morphology, family } = data;
   const entry = primary ?? rootEntry;
 
-  // Smart viewport positioning
+  // Smart viewport positioning: bottom sheet on mobile phones, anchored popover on desktop
   const popWidth = 340;
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
+  const isMobile = vw < 640;
   const left = Math.max(12, Math.min(wordPopover.anchorRect.left, vw - popWidth - 16));
   const showAbove = wordPopover.anchorRect.bottom + 310 > vh && wordPopover.anchorRect.top > 310;
   const top = showAbove
@@ -96,8 +97,11 @@ export const WordPopover: React.FC = () => {
       ref={cardRef}
       role="dialog"
       aria-label={`Word breakdown for ${wordPopover.word}`}
-      style={{ top, left, width: popWidth }}
-      className="liquid-glass-pill fixed z-50 rounded-[20px] p-4"
+      style={isMobile ? undefined : { top, left, width: popWidth }}
+      className={cn(
+        'liquid-glass-pill fixed z-50 rounded-[22px] p-4',
+        isMobile && 'inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] max-h-[65dvh] overflow-y-auto'
+      )}
     >
       <div className="flex items-start justify-between gap-2">
         <div>

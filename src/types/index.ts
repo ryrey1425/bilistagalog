@@ -33,6 +33,7 @@ export type RouteName =
   | 'dashboard'
   | 'learn'
   | 'fast-track'
+  | 'speak'
   | 'voice-studio'
   | 'srs'
   | 'exams'

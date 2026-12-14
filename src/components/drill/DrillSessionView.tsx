@@ -17,6 +17,8 @@ import { playSfx } from '../../engine/audio';
 import { createSRSCard } from '../../engine/srs';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
 import { DiffDisplay } from '../shared/DiffDisplay';
+import { SpeakAnswerButton } from '../shared/SpeakAnswerButton';
+import { gradeSpokenAnswer } from '../../engine/speechInput';
 import { cn } from '../../utils/cn';
 
 interface DrillSessionViewProps {
@@ -52,6 +54,7 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
     quickCaptureToNotes,
     openQuickVoiceRecorder,
     fireConfetti,
+    showToast,
   } = useApp();
 
   const [index, setIndex] = useState(0);
@@ -111,17 +114,9 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!current || grade) return;
-
-    const result = gradeAnswer(input, current.targetTL, current.acceptedAnswers, {
-      strictFormal: settings.strictFormalGrading,
-      targetStressed: current.type === 'tl_to_en' ? undefined : current.targetTLStressed,
-    });
-
+  const applyGradeResult = (rawInput: string, result: GradeResult) => {
     setGrade(result);
-    setTypedChars((c) => c + input.trim().length);
+    setTypedChars((c) => c + rawInput.trim().length);
 
     if (result.isCorrect) {
       const nextCombo = combo + 1;
@@ -139,6 +134,27 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
 
     // Blur input so Enter advances cleanly without re-submitting form
     inputRef.current?.blur();
+  };
+
+  const handleSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!current || grade) return;
+
+    const result = gradeAnswer(input, current.targetTL, current.acceptedAnswers, {
+      strictFormal: settings.strictFormalGrading,
+      targetStressed: current.type === 'tl_to_en' ? undefined : current.targetTLStressed,
+    });
+    applyGradeResult(input, result);
+  };
+
+  const handleSpokenResult = (_transcript: string, alternatives: string[]) => {
+    if (!current || grade) return;
+    const report = gradeSpokenAnswer(alternatives, current.targetTL, current.acceptedAnswers, {
+      strictFormal: settings.strictFormalGrading,
+      targetStressed: current.type === 'tl_to_en' ? undefined : current.targetTLStressed,
+    });
+    setInput(report.transcript);
+    applyGradeResult(report.transcript, report.grade);
   };
 
   const handleNext = () => {
@@ -380,38 +396,50 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
         )}
       </div>
 
-      {/* Typing Form */}
+      {/* Typing + Voice Speak Form */}
       <form onSubmit={handleSubmit} className="mt-4">
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            disabled={Boolean(grade)}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={
-              current.type === 'tl_to_en'
-                ? 'Type the English meaning and press Enter...'
-                : 'Type your Tagalog answer and press Enter (plain letters accepted)...'
-            }
-            className="flex-1 rounded-xl border border-ivory-300 bg-white px-4 py-3 text-base text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-75 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
-            autoComplete="off"
-            spellCheck={false}
-          />
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              disabled={Boolean(grade)}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={
+                current.type === 'tl_to_en'
+                  ? 'Type or speak in English...'
+                  : 'Type or tap mic to speak Tagalog...'
+              }
+              className="min-h-[46px] min-w-0 flex-1 rounded-full border border-black/[0.1] bg-white px-4 py-2.5 text-base text-[#1D1D1F] shadow-sm focus:border-[#0071E3] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 disabled:opacity-75 dark:border-white/[0.14] dark:bg-white/[0.07] dark:text-white sm:text-[15px]"
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+            />
+            {!grade && (
+              <SpeakAnswerButton
+                lang={current.type === 'tl_to_en' ? 'en-US' : 'fil-PH'}
+                onInterim={(t) => setInput(t)}
+                onResult={handleSpokenResult}
+                onError={(msg) => showToast(msg)}
+              />
+            )}
+          </div>
           {!grade ? (
             <button
               type="submit"
-              className="rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              className="apple-btn-primary min-h-[46px] px-6 text-[14px]"
             >
-              Check ↵
+              Check
             </button>
           ) : (
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              className="apple-btn-primary min-h-[46px] px-6 text-[14px]"
             >
-              Next ↵
+              Next
               <ArrowRight className="size-4" />
             </button>
           )}

@@ -48,7 +48,7 @@ export const FloatingHeader: React.FC = () => {
   }, [controlsOpen]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3.5 z-30 px-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-30 px-3 sm:px-6">
       <div className="pointer-events-auto mx-auto flex max-w-[960px] items-center justify-between gap-3">
         {/* Left: Clean Brand Pill */}
         <button
@@ -139,7 +139,7 @@ export const FloatingHeader: React.FC = () => {
             <div
               role="dialog"
               aria-label="Display options"
-              className="liquid-glass-pill absolute right-0 top-12 w-72 rounded-[24px] p-4"
+              className="liquid-glass-pill absolute right-0 top-12 w-[min(18rem,calc(100vw-1.5rem))] rounded-[24px] p-4"
             >
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="text-[11px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">

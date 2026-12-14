@@ -22,6 +22,8 @@ import { gradeAnswer } from '../../engine/grader';
 import { playSfx } from '../../engine/audio';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
 import { DiffDisplay } from '../shared/DiffDisplay';
+import { SpeakAnswerButton } from '../shared/SpeakAnswerButton';
+import { gradeSpokenAnswer } from '../../engine/speechInput';
 import type { GradeResult, SRSCard, SRSRating } from '../../types';
 import { cn } from '../../utils/cn';
 
@@ -43,6 +45,7 @@ export const SRSReviewView: React.FC = () => {
     addXp,
     remedialCardsQueue,
     setRemedialCardsQueue,
+    showToast,
   } = useApp();
 
   const dueCards = useMemo(() => getDueCards(srsCards), [srsCards]);
@@ -114,6 +117,22 @@ export const SRSReviewView: React.FC = () => {
     });
     setGrade(res);
     playSfx(res.isCorrect ? 'correct' : res.isNearMiss ? 'near-miss' : 'error', settings.soundEnabled);
+    speak(currentCard.backTL);
+    inputRef.current?.blur();
+  };
+
+  const handleSpokenCheck = (_t: string, alternatives: string[]) => {
+    if (!currentCard || grade) return;
+    const report = gradeSpokenAnswer(alternatives, currentCard.backTL, currentCard.acceptedAnswers, {
+      strictFormal: settings.strictFormalGrading,
+      targetStressed: currentCard.backTLStressed,
+    });
+    setInput(report.transcript);
+    setGrade(report.grade);
+    playSfx(
+      report.grade.isCorrect ? 'correct' : report.grade.isNearMiss ? 'near-miss' : 'error',
+      settings.soundEnabled
+    );
     speak(currentCard.backTL);
     inputRef.current?.blur();
   };
@@ -295,22 +314,35 @@ export const SRSReviewView: React.FC = () => {
               </div>
 
               <form onSubmit={handleCheck} className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={input}
-                  disabled={Boolean(grade)}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Type Tagalog from memory and press Enter..."
-                  className="flex-1 rounded-xl border border-ivory-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
-                  autoComplete="off"
-                />
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={input}
+                    disabled={Boolean(grade)}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Type or tap mic to speak Tagalog..."
+                    className="min-h-[46px] min-w-0 flex-1 rounded-full border border-black/[0.1] bg-white px-4 py-2.5 text-base text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none dark:border-white/[0.14] dark:bg-white/[0.07] dark:text-white"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                  />
+                  {!grade && (
+                    <SpeakAnswerButton
+                      lang="fil-PH"
+                      onInterim={(t) => setInput(t)}
+                      onResult={handleSpokenCheck}
+                      onError={(msg) => showToast(msg)}
+                    />
+                  )}
+                </div>
                 {!grade && (
                   <button
                     type="submit"
-                    className="rounded-xl bg-emerald-700 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800"
+                    className="apple-btn-primary min-h-[46px] px-6 text-[14px]"
                   >
-                    Reveal ↵
+                    Check
                   </button>
                 )}
               </form>

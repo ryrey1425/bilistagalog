@@ -107,6 +107,7 @@ const VALID_ROUTES: Set<RouteName> = new Set([
   'dashboard',
   'learn',
   'fast-track',
+  'speak',
   'voice-studio',
   'srs',
   'exams',

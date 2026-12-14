@@ -29,7 +29,7 @@ export const FloatingDock: React.FC = () => {
     rose?: boolean;
   }[] = [
     { id: 'path', targetRoute: 'dashboard', label: 'Path', icon: Compass },
-    { id: 'practice', targetRoute: 'exams', label: 'Practice', icon: Dumbbell },
+    { id: 'practice', targetRoute: 'speak', label: 'Practice', icon: Dumbbell },
     {
       id: 'voice',
       targetRoute: 'voice-studio',
@@ -44,9 +44,9 @@ export const FloatingDock: React.FC = () => {
   return (
     <nav
       aria-label="Primary navigation"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-3 sm:px-4"
     >
-      <div className="liquid-glass-pill pointer-events-auto inline-flex items-center gap-1 rounded-full p-1.5">
+      <div className="liquid-glass-pill pointer-events-auto grid w-full max-w-[420px] grid-cols-4 items-center gap-1 rounded-[26px] p-1.5 sm:inline-flex sm:w-auto sm:max-w-none sm:rounded-full">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -57,7 +57,7 @@ export const FloatingDock: React.FC = () => {
               onClick={() => navigate(tab.targetRoute)}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 sm:px-5',
+                'relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[20px] px-2 py-1.5 text-[10px] font-semibold transition-all duration-200 sm:min-h-[40px] sm:flex-row sm:gap-2 sm:rounded-full sm:px-5 sm:py-2 sm:text-[13px]',
                 active
                   ? tab.rose
                     ? 'bg-[#FF2D55] text-white shadow-[0_6px_18px_rgba(255,45,85,0.42),inset_0_1px_0_rgba(255,255,255,0.35)]'
@@ -67,15 +67,15 @@ export const FloatingDock: React.FC = () => {
             >
               <Icon
                 className={cn(
-                  'size-[16px] shrink-0',
+                  'size-[18px] shrink-0 sm:size-[16px]',
                   !active && tab.rose && 'text-[#FF375F]'
                 )}
               />
-              <span>{tab.label}</span>
+              <span className="truncate">{tab.label}</span>
               {tab.badge !== undefined && (
                 <span
                   className={cn(
-                    'rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums',
+                    'absolute right-2 top-1 rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none tabular-nums sm:static sm:text-[10px]',
                     active ? 'bg-white/25 text-white' : 'bg-[#FF2D55]/20 text-[#FF375F]'
                   )}
                 >

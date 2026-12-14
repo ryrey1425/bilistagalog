@@ -15,6 +15,7 @@ import { RoleplayView } from './components/sandbox/RoleplayView';
 import { NotesView } from './components/notes/NotesView';
 import { SettingsView } from './components/settings/SettingsView';
 import { VoiceStudioView } from './components/voice/VoiceStudioView';
+import { SpeakingPracticeView } from './components/voice/SpeakingPracticeView';
 import { WordPopover } from './components/shared/WordPopover';
 import { NotesDrawer } from './components/shared/NotesDrawer';
 import { VoiceRecorderModal } from './components/shared/VoiceRecorderModal';
@@ -24,6 +25,7 @@ import type { RouteName } from './types';
 import { cn } from './utils/cn';
 
 const PRACTICE_ROUTES: Set<RouteName> = new Set([
+  'speak',
   'exams',
   'srs',
   'roleplay',
@@ -47,6 +49,7 @@ const AppShell: React.FC = () => {
   }, [confettiTrigger]);
 
   const practiceTabs: { id: RouteName; label: string }[] = [
+    { id: 'speak', label: 'Speak Quiz' },
     { id: 'exams', label: 'Quizzes & Games' },
     { id: 'srs', label: dueCount > 0 ? `Flashcards (${dueCount})` : 'Flashcards' },
     { id: 'roleplay', label: 'Conversations' },
@@ -67,6 +70,8 @@ const AppShell: React.FC = () => {
         return routeParam ? <LessonView lessonId={routeParam} /> : <CurriculumView />;
       case 'voice-studio':
         return <VoiceStudioView />;
+      case 'speak':
+        return <SpeakingPracticeView />;
       case 'fast-track':
         return <FastTrackView />;
       case 'srs':
@@ -92,18 +97,18 @@ const AppShell: React.FC = () => {
     <div className="spatial-backdrop relative min-h-dvh text-[#1D1D1F] dark:text-[#F5F5F7]">
       <FloatingHeader />
 
-      <main className="mx-auto max-w-[960px] px-4 pb-28 pt-20 sm:px-6 lg:px-8">
-        {/* Clean Segmented Sub-Navigation inside Practice Hub */}
+      <main className="mx-auto max-w-[960px] px-3.5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-[calc(4.75rem+env(safe-area-inset-top))] sm:px-6 lg:px-8">
+        {/* Clean Swipeable Segmented Sub-Navigation inside Practice Hub */}
         {PRACTICE_ROUTES.has(route) && (
-          <div className="mb-6 flex justify-center">
-            <div className="liquid-glass-pill inline-flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1">
+          <div className="mb-5 flex justify-center">
+            <div className="liquid-glass-pill no-scrollbar inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-full p-1">
               {practiceTabs.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => navigate(t.id)}
                   className={cn(
-                    'whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all',
+                    'min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all',
                     route === t.id
                       ? 'bg-[#0071E3] text-white shadow-sm dark:bg-white/[0.18] dark:text-white'
                       : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
@@ -118,7 +123,7 @@ const AppShell: React.FC = () => {
 
         {/* Clean Segmented Sub-Navigation inside Dictionary & Notes Hub */}
         {DICT_ROUTES.has(route) && (
-          <div className="mb-6 flex justify-center">
+          <div className="mb-5 flex justify-center">
             <div className="liquid-glass-pill inline-flex gap-1 rounded-full p-1">
               {dictTabs.map((t) => (
                 <button
@@ -126,7 +131,7 @@ const AppShell: React.FC = () => {
                   type="button"
                   onClick={() => navigate(t.id)}
                   className={cn(
-                    'whitespace-nowrap rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all',
+                    'min-h-[36px] whitespace-nowrap rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all',
                     route === t.id
                       ? 'bg-[#0071E3] text-white shadow-sm dark:bg-white/[0.18] dark:text-white'
                       : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
@@ -156,7 +161,7 @@ const AppShell: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="liquid-glass-pill fixed bottom-20 right-6 z-50 rounded-full px-4 py-2.5 text-[13px] font-medium text-[#1D1D1F] dark:text-white"
+          className="liquid-glass-pill fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-full px-4 py-2.5 text-center text-[13px] font-medium text-[#1D1D1F] sm:left-auto sm:right-6 sm:translate-x-0 dark:text-white"
         >
           {toastMessage}
         </div>

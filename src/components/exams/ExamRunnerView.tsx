@@ -18,6 +18,7 @@ import { gradeAnswer } from '../../engine/grader';
 import { determinePlacementRecommendation } from '../../data/exams';
 import { playSfx } from '../../engine/audio';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
+import { SpeakAnswerButton } from '../shared/SpeakAnswerButton';
 import { cn } from '../../utils/cn';
 
 interface ExamRunnerViewProps {
@@ -45,7 +46,7 @@ export const ExamRunnerView: React.FC<ExamRunnerViewProps> = ({
   onCancel,
   onFinish,
 }) => {
-  const { settings, speak, saveExamResult } = useApp();
+  const { settings, speak, saveExamResult, showToast } = useApp();
 
   const [started, setStarted] = useState(false);
   const [timedMode, setTimedMode] = useState(true);
@@ -513,24 +514,35 @@ export const ExamRunnerView: React.FC<ExamRunnerViewProps> = ({
               </div>
             )}
 
-            {/* Standard text answer for translation / dictation / spot_error / reading */}
+            {/* Standard text + microphone answer for translation / dictation / spot_error / reading */}
             {(q.type === 'translation' ||
               q.type === 'dictation' ||
               q.type === 'spot_error' ||
               q.type === 'reading') && (
-              <input
-                type="text"
-                value={typeof answers[q.id] === 'string' ? (answers[q.id] as string) : ''}
-                onChange={(e) => setTextAnswer(q.id, e.target.value)}
-                placeholder={
-                  q.type === 'reading'
-                    ? 'Type your comprehension answer in English...'
-                    : 'Type your Tagalog answer...'
-                }
-                className="mt-3 w-full rounded-xl border border-ivory-300 bg-ivory-50 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
-                autoComplete="off"
-                spellCheck={false}
-              />
+              <div className="mt-3 flex min-w-0 items-center gap-2">
+                <input
+                  type="text"
+                  value={typeof answers[q.id] === 'string' ? (answers[q.id] as string) : ''}
+                  onChange={(e) => setTextAnswer(q.id, e.target.value)}
+                  placeholder={
+                    q.type === 'reading'
+                      ? 'Type or speak in English...'
+                      : 'Type or tap mic to speak Tagalog...'
+                  }
+                  className="min-h-[44px] min-w-0 flex-1 rounded-full border border-black/[0.1] bg-ivory-50 px-4 py-2 text-base text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none dark:border-white/[0.14] dark:bg-white/[0.07] dark:text-white sm:text-[14px]"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                />
+                <SpeakAnswerButton
+                  compact
+                  lang={q.type === 'reading' ? 'en-US' : 'fil-PH'}
+                  onInterim={(t) => setTextAnswer(q.id, t)}
+                  onResult={(t) => setTextAnswer(q.id, t)}
+                  onError={(msg) => showToast(msg)}
+                />
+              </div>
             )}
           </section>
         ))}

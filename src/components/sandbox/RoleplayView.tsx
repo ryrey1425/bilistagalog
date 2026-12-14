@@ -15,6 +15,7 @@ import { DIALOGUE_SCENARIOS } from '../../data/dialogues/scenarios';
 import type { DialogueChoice, DialogueScenario } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
+import { SpeakAnswerButton } from '../shared/SpeakAnswerButton';
 import { normalizeTagalog } from '../../utils/diacritics';
 import { playSfx } from '../../engine/audio';
 import { cn } from '../../utils/cn';
@@ -29,7 +30,7 @@ interface ChatMessage {
 }
 
 export const RoleplayView: React.FC = () => {
-  const { settings, speak, addXp, quickCaptureToNotes } = useApp();
+  const { settings, speak, addXp, quickCaptureToNotes, showToast } = useApp();
 
   const [selectedScenario, setSelectedScenario] = useState<DialogueScenario>(DIALOGUE_SCENARIOS[0]);
   const [inputMode, setInputMode] = useState<'guided' | 'freetype'>('guided');
@@ -194,8 +195,29 @@ export const RoleplayView: React.FC = () => {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Scenario Picker (Apple Messages sidebar list) */}
-        <div className="apple-card divide-y divide-black/[0.06] overflow-hidden self-start lg:col-span-4 dark:divide-white/[0.08]">
+        {/* Scenario Picker — Horizontal swipeable pills on mobile, vertical sidebar on desktop */}
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:hidden">
+          {DIALOGUE_SCENARIOS.map((sc) => {
+            const active = sc.id === selectedScenario.id;
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => startScenario(sc)}
+                className={cn(
+                  'shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[12px] font-semibold transition-colors',
+                  active
+                    ? 'bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                    : 'border border-black/[0.08] bg-white/80 text-[#6E6E73] dark:border-white/[0.1] dark:bg-white/[0.06] dark:text-[#A1A1AA]'
+                )}
+              >
+                {sc.title}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="apple-card hidden divide-y divide-black/[0.06] overflow-hidden self-start lg:col-span-4 lg:block dark:divide-white/[0.08]">
           {DIALOGUE_SCENARIOS.map((sc) => {
             const active = sc.id === selectedScenario.id;
             return (
@@ -422,18 +444,28 @@ export const RoleplayView: React.FC = () => {
                     <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Goal:</span>{' '}
                     {currentNode.freeTypePromptHint}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <input
                       type="text"
                       value={freeText}
                       onChange={(e) => setFreeText(e.target.value)}
-                      placeholder="Message in Tagalog..."
-                      className="flex-1 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-[14px] text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.14] dark:bg-[#1C1C1E] dark:text-[#F5F5F7]"
+                      placeholder="Type or tap mic to speak Tagalog..."
+                      className="min-h-[44px] min-w-0 flex-1 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-base text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.14] dark:bg-[#1C1C1E] dark:text-[#F5F5F7] sm:text-[14px]"
                       autoComplete="off"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
                     />
-                    <button type="submit" className="apple-btn-primary px-4 py-2 text-[13px]">
+                    <SpeakAnswerButton
+                      compact
+                      lang="fil-PH"
+                      onInterim={(t) => setFreeText(t)}
+                      onResult={(t) => setFreeText(t)}
+                      onError={(msg) => showToast(msg)}
+                    />
+                    <button type="submit" className="apple-btn-primary min-h-[44px] px-4 py-2 text-[13px]">
                       <Send className="size-3.5" />
-                      Send
+                      <span className="hidden sm:inline">Send</span>
                     </button>
                   </div>
                 </form>

@@ -201,11 +201,11 @@ export const DashboardView: React.FC = () => {
             {currentStep.subtitle} · about {currentStep.minutes} min.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <button
               type="button"
               onClick={currentStep.onStart}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#1D1D1F] shadow-[0_8px_24px_rgba(255,255,255,0.22)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#1D1D1F] shadow-[0_8px_24px_rgba(255,255,255,0.22)] transition-transform hover:scale-[1.02] active:scale-[0.98] sm:w-auto"
             >
               <Play className="size-4 fill-current" />
               {completedStepsCount === 0
@@ -218,7 +218,7 @@ export const DashboardView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('exams', 'exam-placement')}
-                className="rounded-full border border-white/20 bg-black/30 px-4 py-2.5 text-[13px] font-medium text-white/90 backdrop-blur-xl transition-colors hover:bg-white/15"
+                className="min-h-[44px] w-full rounded-full border border-white/20 bg-black/30 px-4 py-2.5 text-center text-[13px] font-medium text-white/90 backdrop-blur-xl transition-colors hover:bg-white/15 sm:w-auto"
               >
                 Not a beginner? Check my level
               </button>
@@ -463,8 +463,29 @@ export const DashboardView: React.FC = () => {
         })}
       </div>
 
-      {/* 4. TWO QUIET HELPER SHORTCUTS AT THE BOTTOM (NEVER CLUTTERING STEP 1) */}
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      {/* 4. QUIET HELPER SHORTCUTS AT THE BOTTOM (NEVER CLUTTERING STEP 1) */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <button
+          type="button"
+          onClick={() => navigate('speak')}
+          className="apple-card apple-card-hover flex items-center justify-between gap-3 p-4 text-left"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0071E3] text-white dark:bg-[#0A84FF]">
+              <Mic className="size-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
+                Speak &amp; Correct
+              </div>
+              <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                Speak answers with your mic
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="size-4 shrink-0 text-[#86868B]" />
+        </button>
+
         <button
           type="button"
           onClick={() => navigate('voice-studio')}
@@ -480,8 +501,8 @@ export const DashboardView: React.FC = () => {
               </div>
               <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
                 {voiceRecordings.length > 0
-                  ? `${voiceRecordings.length} recorded phrase${voiceRecordings.length === 1 ? '' : 's'} ready`
-                  : 'Have your girlfriend record phrases for you'}
+                  ? `${voiceRecordings.length} recorded phrase${voiceRecordings.length === 1 ? '' : 's'}`
+                  : 'Record her voice'}
               </div>
             </div>
           </div>
@@ -494,15 +515,15 @@ export const DashboardView: React.FC = () => {
           className="apple-card apple-card-hover flex items-center justify-between gap-3 p-4 text-left"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#0071E3] text-white dark:bg-[#0A84FF]">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#30D158] text-white">
               <Dumbbell className="size-5" />
             </div>
             <div className="min-w-0">
               <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-white">
-                15-Minute Daily Mix
+                15-Min Daily Mix
               </div>
               <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
-                Flashcards + next lesson + 60s speed round
+                Cards + lesson + sprint
               </div>
             </div>
           </div>

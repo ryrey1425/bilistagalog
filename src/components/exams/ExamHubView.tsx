@@ -8,6 +8,7 @@ import {
   Flame,
   Gamepad2,
   History,
+  Mic,
   Trophy,
   Zap,
 } from 'lucide-react';
@@ -30,7 +31,7 @@ interface ExamHubViewProps {
 }
 
 export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
-  const { examResults, progress } = useApp();
+  const { examResults, progress, navigate } = useApp();
 
   const [activeExam, setActiveExam] = useState<Exam | null>(() =>
     initialExamId && initialExamId !== 'match-mania' ? getExamById(initialExamId) ?? null : null
@@ -140,6 +141,29 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
           Quick Games
         </h2>
         <div className="apple-card divide-y divide-black/[0.06] overflow-hidden dark:divide-white/[0.08]">
+          <button
+            type="button"
+            onClick={() => navigate('speak')}
+            className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#30D158] text-white shadow-sm">
+                <Mic className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  Speak &amp; Correct Quiz
+                </div>
+                <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                  Speak Tagalog answers into your mic and get instant word-by-word correction.
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#86868B]">
+                  Voice pronunciation · Phone friendly
+                </div>
+              </div>
+            </div>
+            <span className="apple-pill-get shrink-0">Speak</span>
+          </button>
           {games.map((g) => {
             const Icon = g.icon;
             return (
