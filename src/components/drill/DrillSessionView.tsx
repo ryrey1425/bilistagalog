@@ -17,7 +17,6 @@ import { playSfx } from '../../engine/audio';
 import { createSRSCard } from '../../engine/srs';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
 import { DiffDisplay } from '../shared/DiffDisplay';
-import { TarsiMascot } from '../shared/TarsiMascot';
 import { cn } from '../../utils/cn';
 
 interface DrillSessionViewProps {
@@ -189,37 +188,39 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
     const accuracy = Math.round((correctCount / drills.length) * 100);
 
     return (
-      <div className="rounded-3xl border-2 border-teal-200 bg-white p-8 text-center shadow-sm dark:border-teal-900/60 dark:bg-midnight-900">
-        <TarsiMascot mood="proud" size="lg" className="mx-auto" />
-        <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-          Nice work! Session done.
+      <div className="apple-card p-8 text-center">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#34C759]/15 text-[#34C759]">
+          <CheckCircle2 className="size-6" />
+        </div>
+        <h2 className="mt-4 text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Session complete
         </h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{title}</p>
+        <p className="mt-1 text-[14px] text-[#6E6E73] dark:text-[#98989D]">{title}</p>
 
         <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-3 tabular-nums">
-          <div className="rounded-xl bg-ivory-50 p-3.5 dark:bg-midnight-950">
-            <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
+          <div className="rounded-[14px] bg-ivory-50 p-3.5 dark:bg-[#2C2C2E]">
+            <div className="text-[22px] font-bold text-[#248A3D] dark:text-[#30D158]">
               {accuracy}%
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Accuracy</div>
+            <div className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">Accuracy</div>
           </div>
-          <div className="rounded-xl bg-ivory-50 p-3.5 dark:bg-midnight-950">
-            <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <div className="rounded-[14px] bg-ivory-50 p-3.5 dark:bg-[#2C2C2E]">
+            <div className="text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
               {correctCount}/{drills.length}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Correct</div>
+            <div className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">Correct</div>
           </div>
-          <div className="rounded-xl bg-ivory-50 p-3.5 dark:bg-midnight-950">
-            <div className="text-2xl font-bold text-sky-700 dark:text-sky-400">{wpm}</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">WPM</div>
+          <div className="rounded-[14px] bg-ivory-50 p-3.5 dark:bg-[#2C2C2E]">
+            <div className="text-[22px] font-bold text-[#0071E3] dark:text-[#409CFF]">{wpm}</div>
+            <div className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">WPM</div>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-ivory-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-ivory-100 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200"
+            className="apple-btn-secondary px-5 py-2.5 text-[13px]"
           >
             <RotateCcw className="size-4" />
             Practice Again
@@ -228,7 +229,7 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
             <button
               type="button"
               onClick={secondaryAction.onClick}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              className="apple-btn-primary px-5 py-2.5 text-[13px]"
             >
               {secondaryAction.label}
               <ArrowRight className="size-4" />
@@ -242,7 +243,7 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
   const pct = Math.round(((index + (grade ? 1 : 0)) / drills.length) * 100);
 
   return (
-    <div className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+    <div className="apple-card p-6">
       {/* Header + Progress */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

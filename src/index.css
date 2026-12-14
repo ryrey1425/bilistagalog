@@ -5,17 +5,42 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    @apply bg-ivory-50 font-sans text-slate-800 dark:bg-midnight-950 dark:text-slate-100;
+    @apply bg-ivory-50 font-sans text-[#1D1D1F] dark:bg-midnight-950 dark:text-[#F5F5F7];
   }
 }
 
-/* Friendly soft scrollbars */
+@layer components {
+  .apple-card {
+    @apply rounded-[20px] border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03),0_6px_20px_rgba(0,0,0,0.025)] dark:border-white/[0.08] dark:bg-[#1C1C1E] dark:shadow-none;
+  }
+
+  .apple-card-hover {
+    @apply transition-all duration-200 hover:border-black/[0.1] hover:shadow-[0_2px_6px_rgba(0,0,0,0.05),0_12px_28px_rgba(0,0,0,0.05)] dark:hover:border-white/[0.14] dark:hover:bg-[#232326];
+  }
+
+  .apple-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-150 hover:bg-[#0077ED] active:scale-[0.98] disabled:opacity-40 dark:bg-[#0A84FF] dark:hover:bg-[#3399FF];
+  }
+
+  .apple-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black/[0.05] px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition-all duration-150 hover:bg-black/[0.09] active:scale-[0.98] disabled:opacity-40 dark:bg-white/[0.1] dark:text-[#F5F5F7] dark:hover:bg-white/[0.16];
+  }
+
+  .apple-pill-get {
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#0071E3]/[0.1] px-3.5 py-1 text-[12px] font-semibold text-[#0071E3] transition-colors hover:bg-[#0071E3]/[0.17] dark:bg-[#0A84FF]/20 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/30;
+  }
+}
+
+/* Subtle macOS-style scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -23,32 +48,32 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-amber-300/70 dark:bg-slate-700;
+  @apply rounded-full bg-black/[0.14] dark:bg-white/[0.18];
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-amber-400 dark:bg-slate-600;
+  @apply bg-black/[0.24] dark:bg-white/[0.28];
 }
 
-/* Color-coded grammar highlights */
+/* Color-coded grammar highlights (linguistic alignment only, on Tagalog sentences) */
 .grammar-focus {
-  @apply text-emerald-700 dark:text-emerald-300 underline decoration-emerald-400/70 decoration-2 underline-offset-4;
+  @apply text-emerald-700 dark:text-emerald-400 underline decoration-emerald-500/45 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-nonfocus {
-  @apply text-sky-700 dark:text-sky-300 underline decoration-sky-400/70 decoration-2 underline-offset-4;
+  @apply text-[#0071E3] dark:text-[#409CFF] underline decoration-[#0071E3]/45 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-direction {
-  @apply text-amber-700 dark:text-amber-300 underline decoration-amber-400/70 decoration-2 underline-offset-4;
+  @apply text-amber-700 dark:text-amber-400 underline decoration-amber-500/45 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-enclitic {
-  @apply text-violet-700 dark:text-violet-300 underline decoration-violet-400/70 decoration-2 underline-offset-4;
+  @apply text-violet-700 dark:text-violet-400 underline decoration-violet-500/45 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-linker {
-  @apply text-rose-700 dark:text-rose-300 underline decoration-rose-400/70 decoration-2 underline-offset-4;
+  @apply text-rose-600 dark:text-rose-400 underline decoration-rose-500/45 decoration-[1.5px] underline-offset-4;
 }
 
 @keyframes confetti-fall {

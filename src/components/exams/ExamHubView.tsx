@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
+  ChevronRight,
   ClipboardCheck,
   Clock,
   Flame,
@@ -93,197 +93,201 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
   const bestForExam = (examId: string) =>
     examResults.filter((r) => r.examId === examId).sort((a, b) => b.scorePercent - a.scorePercent)[0];
 
+  const games = [
+    {
+      id: 'match' as const,
+      title: 'Word Match',
+      subtitle: 'Pair Tagalog phrases with English. Includes her voice clips once 3+ are saved.',
+      meta: 'Tap to pair',
+      icon: Gamepad2,
+      iconBg: 'bg-[#FF2D55]',
+      action: 'Play',
+    },
+    {
+      id: 'blitz' as const,
+      title: '60-Second Sprint',
+      subtitle: 'Type everyday phrases fast and beat your personal WPM record.',
+      meta: `Best · ${progress.speedBlitzBest.score} pts · ${progress.speedBlitzBest.wpm} WPM`,
+      icon: Zap,
+      iconBg: 'bg-[#FF9500]',
+      action: 'Play',
+    },
+    {
+      id: 'gauntlet' as const,
+      title: 'Verb Challenge',
+      subtitle: 'Timed conjugation drill across -um-, mag-, ma-, -in, i-, and -an.',
+      meta: `Best · ${progress.gauntletBest.score} pts · ${progress.gauntletBest.wpm} WPM`,
+      icon: Flame,
+      iconBg: 'bg-[#0071E3]',
+      action: 'Play',
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-14">
+    <div className="mx-auto max-w-5xl space-y-8 pb-16">
       <div>
-        <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-          Games &amp; Quizzes
+        <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
+          Games &amp; Tests
         </h1>
-        <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-          Play quick word matching and timed sprints, or take a quiz to see which parts of Tagalog need more practice.
+        <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+          Play quick matching and speed drills, or take a graded test to see which areas need practice.
         </p>
       </div>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        <button
-          type="button"
-          onClick={() => setArcadeMode('match')}
-          className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-rose-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-rose-800 dark:bg-midnight-900"
-        >
-          <div>
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
-              <Gamepad2 className="size-5" />
-            </div>
-            <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              Word Match
-            </h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Match Tagalog phrases with English. Includes your girlfriend&apos;s voice notes once she adds 3+ clips.
-            </p>
-          </div>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-300">
-            Play →
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setArcadeMode('blitz')}
-          className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-amber-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-amber-800 dark:bg-midnight-900"
-        >
-          <div>
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-              <Zap className="size-5" />
-            </div>
-            <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              60-Second Sprint
-            </h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Type everyday phrases as fast as you can and beat your WPM record.
-            </p>
-          </div>
-          <div className="mt-3 font-mono text-[11px] font-semibold text-amber-700 tabular-nums dark:text-amber-300">
-            Best: {progress.speedBlitzBest.score} pts · {progress.speedBlitzBest.wpm} WPM
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setArcadeMode('gauntlet')}
-          className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-teal-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-teal-800 dark:bg-midnight-900"
-        >
-          <div>
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
-              <Flame className="size-5" />
-            </div>
-            <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              Verb Challenge
-            </h3>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              Timed verb conjugation drill covering -um-, mag-, ma-, -in, i-, and -an.
-            </p>
-          </div>
-          <div className="mt-3 font-mono text-[11px] font-semibold text-teal-700 tabular-nums dark:text-teal-300">
-            Best: {progress.gauntletBest.score} pts · {progress.gauntletBest.wpm} WPM
-          </div>
-        </button>
+      {/* App Store Style Game List */}
+      <section className="space-y-3">
+        <h2 className="px-1 text-[18px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Quick Games
+        </h2>
+        <div className="apple-card divide-y divide-black/[0.06] overflow-hidden dark:divide-white/[0.08]">
+          {games.map((g) => {
+            const Icon = g.icon;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setArcadeMode(g.id)}
+                className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] text-white shadow-sm ${g.iconBg}`}>
+                    <Icon className="size-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {g.title}
+                    </div>
+                    <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                      {g.subtitle}
+                    </div>
+                    <div className="mt-0.5 font-mono text-[11px] text-[#86868B] tabular-nums">
+                      {g.meta}
+                    </div>
+                  </div>
+                </div>
+                <span className="apple-pill-get shrink-0">{g.action}</span>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
-      {/* Top Row: Placement + Fluency Mock */}
+      {/* Diagnostic & Capstone Tests */}
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm dark:border-emerald-900/60 dark:bg-midnight-900">
+        <div className="apple-card flex flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-md bg-emerald-100 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-                DIAGNOSTIC · 15 QUESTIONS
+              <span className="text-[11px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+                Placement · 15 Questions
               </span>
               {progress.placementLevel && (
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0071E3] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]">
                   {progress.placementLevel}
                 </span>
               )}
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-slate-50">
+            <h2 className="mt-1.5 text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
               {PLACEMENT_EXAM.title}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-pretty text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-[13px] leading-relaxed text-pretty text-[#6E6E73] dark:text-[#98989D]">
               {PLACEMENT_EXAM.description}
             </p>
           </div>
-          <div className="mt-4 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-              <Clock className="size-3.5" /> 15 min (or untimed)
+          <div className="mt-5 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 text-[12px] text-[#86868B]">
+              <Clock className="size-3.5" /> 15 min or untimed
             </span>
             <button
               type="button"
               onClick={() => setActiveExam(PLACEMENT_EXAM)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
+              className="apple-btn-primary px-4 py-2 text-[13px]"
             >
-              Launch Placement
-              <ArrowRight className="size-3.5" />
+              Start Test
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-amber-200 bg-white p-5 shadow-sm dark:border-amber-900/50 dark:bg-midnight-900">
+        <div className="apple-card flex flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="rounded-md bg-amber-100 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
-                CAPSTONE · 12 QUESTIONS
+              <span className="text-[11px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+                Fluency Mock · 12 Questions
               </span>
               {bestForExam(FLUENCY_MOCK_EXAM.id) && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                  <Trophy className="size-3.5" /> Best: {bestForExam(FLUENCY_MOCK_EXAM.id)!.scorePercent}%
+                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#248A3D] dark:text-[#30D158]">
+                  <Trophy className="size-3.5" /> {bestForExam(FLUENCY_MOCK_EXAM.id)!.scorePercent}%
                 </span>
               )}
             </div>
-            <h2 className="mt-2 font-display text-xl font-semibold text-slate-900 dark:text-slate-50">
+            <h2 className="mt-1.5 text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
               {FLUENCY_MOCK_EXAM.title}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-pretty text-slate-600 dark:text-slate-300">
+            <p className="mt-1 text-[13px] leading-relaxed text-pretty text-[#6E6E73] dark:text-[#98989D]">
               {FLUENCY_MOCK_EXAM.description}
             </p>
           </div>
-          <div className="mt-4 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+          <div className="mt-5 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 text-[12px] text-[#86868B]">
               <Award className="size-3.5" /> Pass target: {FLUENCY_MOCK_EXAM.passingScore}%
             </span>
             <button
               type="button"
               onClick={() => setActiveExam(FLUENCY_MOCK_EXAM)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-amber-600 dark:hover:bg-amber-500"
+              className="apple-btn-secondary px-4 py-2 text-[13px]"
             >
-              Start Fluency Mock
-              <ArrowRight className="size-3.5" />
+              Start Mock
             </button>
           </div>
         </div>
       </section>
 
-      {/* 8 Module Mastery Exams Grid */}
-      <section>
-        <h2 className="mb-3 font-display text-xl font-semibold text-slate-900 dark:text-slate-50">
-          8 Module Mastery Exams
+      {/* 8 Unit Quizzes Grouped List */}
+      <section className="space-y-3">
+        <h2 className="px-1 text-[18px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Unit Quizzes
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {MODULE_EXAMS.map((exam) => {
+        <div className="apple-card grid divide-y divide-black/[0.06] overflow-hidden md:grid-cols-2 md:divide-y-0 dark:divide-white/[0.08]">
+          {MODULE_EXAMS.map((exam, i) => {
             const best = bestForExam(exam.id);
             return (
               <button
                 key={exam.id}
                 type="button"
                 onClick={() => setActiveExam(exam)}
-                className="flex flex-col justify-between rounded-2xl border border-ivory-200 bg-white p-4 text-left shadow-sm transition-colors hover:border-emerald-400 dark:border-slate-800 dark:bg-midnight-900 dark:hover:border-emerald-600"
+                className={cn(
+                  'flex items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04]',
+                  i >= 2 && 'md:border-t md:border-black/[0.06] dark:md:border-white/[0.08]',
+                  i % 2 === 1 && 'md:border-l md:border-black/[0.06] dark:md:border-white/[0.08]'
+                )}
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded bg-ivory-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      Module {exam.moduleNumber}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-[#86868B]">
+                      UNIT {String(exam.moduleNumber).padStart(2, '0')}
                     </span>
-                    {best && (
-                      <span
-                        className={cn(
-                          'inline-flex items-center gap-0.5 font-mono text-xs font-bold tabular-nums',
-                          best.passed
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-amber-700 dark:text-amber-400'
-                        )}
-                      >
-                        {best.passed && <CheckCircle2 className="size-3.5" />}
-                        {best.scorePercent}%
-                      </span>
-                    )}
+                    <span className="text-[11px] text-[#86868B]">
+                      · {exam.questions.length} questions
+                    </span>
                   </div>
-                  <h3 className="mt-2 text-sm font-bold text-slate-900 line-clamp-2 dark:text-slate-100">
+                  <div className="mt-0.5 truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {exam.title.replace(/^Module \d+ Mastery Exam:\s*/, '')}
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-500 line-clamp-2 dark:text-slate-400">
-                    {exam.description}
-                  </p>
+                  </div>
                 </div>
-                <div className="mt-3 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                  <span>{exam.questions.length} questions</span>
-                  <span>Take Exam →</span>
+                <div className="flex shrink-0 items-center gap-2">
+                  {best && (
+                    <span
+                      className={cn(
+                        'inline-flex items-center gap-0.5 font-mono text-[12px] font-semibold tabular-nums',
+                        best.passed
+                          ? 'text-[#248A3D] dark:text-[#30D158]'
+                          : 'text-[#FF9500]'
+                      )}
+                    >
+                      {best.passed && <CheckCircle2 className="size-3.5" />}
+                      {best.scorePercent}%
+                    </span>
+                  )}
+                  <ChevronRight className="size-4 text-[#C7C7CC] dark:text-[#48484A]" />
                 </div>
               </button>
             );
@@ -291,45 +295,45 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
         </div>
       </section>
 
-      {/* Persistent Exam History */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      {/* Test History */}
+      <section className="apple-card p-6">
         <div className="mb-3 flex items-center gap-2">
-          <History className="size-4 text-slate-500" />
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-            Exam History & Diagnostic Reports ({examResults.length})
+          <History className="size-4 text-[#86868B]" />
+          <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Recent Results ({examResults.length})
           </h2>
         </div>
 
         {examResults.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-ivory-300 p-6 text-center dark:border-slate-700">
-            <ClipboardCheck className="mx-auto size-6 text-slate-400" />
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              No exams completed yet. Take the 15-Question Placement Diagnostic to map your 5-axis Tagalog profile!
+          <div className="rounded-[14px] bg-ivory-50 p-6 text-center dark:bg-[#2C2C2E]">
+            <ClipboardCheck className="mx-auto size-5 text-[#86868B]" />
+            <p className="mt-2 text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+              No completed tests yet. Take the Placement Test above to see your strengths across 5 skill areas.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-ivory-200 dark:divide-slate-800">
+          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
             {examResults.map((res) => (
               <div
                 key={res.id}
                 className="flex flex-wrap items-center justify-between gap-3 py-3"
               >
                 <div>
-                  <div className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {res.examTitle}
                   </div>
-                  <div className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                  <div className="text-[12px] text-[#6E6E73] tabular-nums dark:text-[#98989D]">
                     {new Date(res.timestamp).toLocaleString()} · {Math.round(res.durationSeconds / 60)}m ·{' '}
-                    {res.strictMode ? 'Strict Hard Mode' : 'Standard Mode'}
+                    {res.strictMode ? 'Strict Mode' : 'Standard'}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
                     className={cn(
-                      'rounded-full px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums',
+                      'rounded-full px-2.5 py-0.5 font-mono text-[12px] font-semibold tabular-nums',
                       res.passed
-                        ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300'
-                        : 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300'
+                        ? 'bg-[#34C759]/15 text-[#248A3D] dark:text-[#30D158]'
+                        : 'bg-[#FF9500]/15 text-[#B25000] dark:text-[#FF9F0A]'
                     )}
                   >
                     {res.scorePercent}%
@@ -337,9 +341,9 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
                   <button
                     type="button"
                     onClick={() => setViewingReport(res)}
-                    className="rounded-lg border border-ivory-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-800 dark:border-slate-700 dark:text-slate-200"
+                    className="apple-pill-get"
                   >
-                    Open Report
+                    Report
                   </button>
                 </div>
               </div>

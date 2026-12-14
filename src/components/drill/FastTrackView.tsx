@@ -67,27 +67,27 @@ export const FastTrackView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
-      {/* Header + 3-Stage Stepper */}
-      <div className="rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      {/* Header + 3-Stage Apple Stepper */}
+      <div className="apple-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
-              <Zap className="size-3.5" /> Daily 15-Minute Session
-            </span>
-            <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-              Quick Warmup, Lesson &amp; Sprint
+            <div className="text-[11px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+              Daily 15-Minute Session
+            </div>
+            <h1 className="mt-0.5 text-[24px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              Warmup, Lesson &amp; Sprint
             </h1>
           </div>
           <button
             type="button"
             onClick={() => navigate('dashboard')}
-            className="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400"
+            className="text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
           >
-            Exit to Dashboard
+            Done
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08]">
           {steps.map((st, idx) => {
             const Icon = st.icon;
             const done = currentIdx > idx;
@@ -98,12 +98,12 @@ export const FastTrackView: React.FC = () => {
                 type="button"
                 onClick={() => setStage(st.id)}
                 className={cn(
-                  'flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors',
+                  'flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-all',
                   done
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    ? 'text-[#248A3D] dark:text-[#30D158]'
                     : active
-                      ? 'border-emerald-600 bg-emerald-700 text-white dark:bg-emerald-600'
-                      : 'border-ivory-200 bg-ivory-50 text-slate-500 dark:border-slate-800 dark:bg-midnight-950 dark:text-slate-400'
+                      ? 'bg-white text-[#1D1D1F] shadow-sm dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] dark:text-[#98989D]'
                 )}
               >
                 {done ? <CheckCircle2 className="size-3.5" /> : <Icon className="size-3.5" />}

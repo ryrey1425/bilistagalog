@@ -22,7 +22,6 @@ import { playRecordedAudio, playSfx } from '../../engine/audio';
 import { gradeAnswer } from '../../engine/grader';
 import { createSRSCard } from '../../engine/srs';
 import { InteractiveTagalogText } from '../shared/InteractiveTagalogText';
-import { TarsiMascot } from '../shared/TarsiMascot';
 import { DiffDisplay } from '../shared/DiffDisplay';
 import { cn } from '../../utils/cn';
 
@@ -35,13 +34,13 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-const CATEGORIES: { id: VoiceCategory; label: string; pill: string }[] = [
-  { id: 'sweet', label: 'Sweet', pill: 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800' },
-  { id: 'everyday', label: 'Everyday', pill: 'bg-amber-100 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800' },
-  { id: 'food', label: 'Food', pill: 'bg-orange-100 text-orange-900 border-orange-200 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800' },
-  { id: 'family', label: 'Family', pill: 'bg-teal-100 text-teal-900 border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800' },
-  { id: 'slang', label: 'Slang', pill: 'bg-violet-100 text-violet-900 border-violet-200 dark:bg-violet-950/60 dark:text-violet-200 dark:border-violet-800' },
-  { id: 'pronunciation', label: 'Pronunciation', pill: 'bg-sky-100 text-sky-900 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800' },
+const CATEGORIES: { id: VoiceCategory; label: string }[] = [
+  { id: 'sweet', label: 'Sweet' },
+  { id: 'everyday', label: 'Everyday' },
+  { id: 'food', label: 'Food' },
+  { id: 'family', label: 'Family' },
+  { id: 'slang', label: 'Slang' },
+  { id: 'pronunciation', label: 'Pronunciation' },
 ];
 
 const STARTER_IDEAS = [
@@ -272,70 +271,67 @@ export const VoiceStudioView: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
-      <section className="rounded-3xl border-2 border-rose-200 bg-white p-6 shadow-sm dark:border-rose-900/50 dark:bg-midnight-900">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-          <div className="flex items-center gap-4">
-            <TarsiMascot mood="love" size="lg" />
-            <div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-300">
-                <Heart className="size-3.5 fill-current" /> Turo ni Mahal
-              </span>
-              <h1 className="mt-0.5 font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-                Her Voice Notes
-              </h1>
-              <p className="mt-1 max-w-xl text-sm text-pretty text-slate-600 dark:text-slate-300">
-                Record phrases directly with the mic or upload voice memos. Any phrase recorded here automatically plays in her real voice throughout the app.
-              </p>
-            </div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div className="text-[12px] font-semibold uppercase text-[#FF2D55]">
+            Turo ni Mahal
           </div>
-
-          <div className="flex shrink-0 flex-wrap gap-2">
-            {mode === 'studio' ? (
-              <button
-                type="button"
-                disabled={voiceRecordings.length === 0}
-                onClick={startQuiz}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-2xl border-b-4 border-teal-800 bg-teal-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-transform hover:bg-teal-700 active:translate-y-0.5 disabled:opacity-45"
-              >
-                <Sparkles className="size-4" />
-                Quiz me ({voiceRecordings.length})
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setMode('studio')}
-                className="rounded-2xl border-2 border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
-              >
-                ← Back to recordings
-              </button>
-            )}
-          </div>
+          <h1 className="mt-0.5 text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
+            Voice Notes
+          </h1>
+          <p className="mt-1 max-w-xl text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+            Record phrases directly with the mic or upload voice memos. Any phrase saved here plays in her real voice throughout the app.
+          </p>
         </div>
-      </section>
+
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {mode === 'studio' ? (
+            <button
+              type="button"
+              disabled={voiceRecordings.length === 0}
+              onClick={startQuiz}
+              className="apple-btn-primary"
+            >
+              <Sparkles className="size-3.5" />
+              Listening Quiz ({voiceRecordings.length})
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setMode('studio')}
+              className="apple-btn-secondary"
+            >
+              Back to Recordings
+            </button>
+          )}
+        </div>
+      </div>
 
       {mode === 'quiz' && (
-        <section className="mx-auto max-w-2xl rounded-3xl border-2 border-teal-200 bg-white p-6 shadow-sm dark:border-teal-900/50 dark:bg-midnight-900">
+        <section className="apple-card mx-auto max-w-2xl p-6">
           {quizDone ? (
             <div className="py-6 text-center">
-              <TarsiMascot mood="proud" size="lg" className="mx-auto" />
-              <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-                Nice work!
+              <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#34C759]/15 text-[#34C759]">
+                <CheckCircle2 className="size-6" />
+              </div>
+              <h2 className="mt-3 text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                Session complete
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                You got <strong className="text-teal-700 dark:text-teal-300">{quizScore} of {voiceRecordings.length}</strong> right.
+              <p className="mt-1 text-[14px] text-[#6E6E73] dark:text-[#98989D]">
+                You got <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">{quizScore} of {voiceRecordings.length}</strong> right.
               </p>
-              <div className="mt-5 flex justify-center gap-3">
+              <div className="mt-5 flex justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={startQuiz}
-                  className="inline-flex items-center gap-1.5 rounded-2xl border-b-4 border-teal-800 bg-teal-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-700"
+                  className="apple-btn-primary"
                 >
-                  <RotateCcw className="size-4" /> Again
+                  <RotateCcw className="size-3.5" /> Practice Again
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode('studio')}
-                  className="rounded-2xl border-2 border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                  className="apple-btn-secondary"
                 >
                   Done
                 </button>
@@ -343,36 +339,36 @@ export const VoiceStudioView: React.FC = () => {
             </div>
           ) : currentQuizCard ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 tabular-nums">
-                <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400">
+              <div className="flex items-center justify-between text-[12px] font-medium text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+                <span className="inline-flex items-center gap-1.5 text-[#FF2D55]">
                   <Heart className="size-3.5 fill-current" />
                   {currentQuizCard.speakerName}&apos;s recording
                 </span>
                 <span>
-                  {quizIdx + 1} / {voiceRecordings.length}
+                  {quizIdx + 1} of {voiceRecordings.length}
                 </span>
               </div>
 
-              <div className="flex flex-col items-center gap-3 rounded-2xl bg-rose-50/70 p-6 text-center dark:bg-rose-950/25">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-col items-center gap-3 rounded-[16px] bg-ivory-50 p-6 text-center dark:bg-[#2C2C2E]">
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => playRecordedAudio(currentQuizCard.audioDataUrl, 1.0)}
-                    className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-rose-700 bg-rose-500 px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-rose-600 active:translate-y-0.5"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#FF2D55] px-5 py-2.5 text-[13px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
                   >
-                    <Volume2 className="size-5" />
+                    <Volume2 className="size-4" />
                     Play 1.0x
                   </button>
                   <button
                     type="button"
                     onClick={() => playRecordedAudio(currentQuizCard.audioDataUrl, 0.75)}
-                    className="rounded-2xl border-2 border-rose-300 bg-white px-4 py-3 text-xs font-bold text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:bg-midnight-900 dark:text-rose-300"
+                    className="apple-btn-secondary px-4 py-2.5 text-[13px]"
                   >
-                    0.75x slow
+                    0.75x Slow
                   </button>
                 </div>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  Meaning: &ldquo;{currentQuizCard.english}&rdquo;
+                <p className="text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+                  &ldquo;{currentQuizCard.english}&rdquo;
                 </p>
               </div>
 
@@ -383,23 +379,16 @@ export const VoiceStudioView: React.FC = () => {
                   disabled={Boolean(quizResult)}
                   onChange={(e) => setQuizInput(e.target.value)}
                   placeholder="Type what you heard in Tagalog..."
-                  className="flex-1 rounded-2xl border-2 border-amber-200 bg-ivory-50 px-4 py-3 text-base font-medium text-slate-900 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+                  className="flex-1 rounded-[14px] border border-black/[0.1] bg-ivory-50 px-4 py-2.5 text-[15px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
                   autoComplete="off"
                 />
                 {!quizResult ? (
-                  <button
-                    type="submit"
-                    className="rounded-2xl border-b-4 border-teal-800 bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700"
-                  >
+                  <button type="submit" className="apple-btn-primary px-6">
                     Check
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={handleNextQuiz}
-                    className="rounded-2xl border-b-4 border-amber-600 bg-amber-400 px-6 py-3 text-sm font-bold text-amber-950 hover:bg-amber-500"
-                  >
-                    Next →
+                  <button type="button" onClick={handleNextQuiz} className="apple-btn-primary px-6">
+                    Next
                   </button>
                 )}
               </form>
@@ -407,30 +396,33 @@ export const VoiceStudioView: React.FC = () => {
               {quizResult && (
                 <div
                   className={cn(
-                    'rounded-2xl border-2 p-4',
+                    'rounded-[16px] border p-4',
                     quizResult.isCorrect
-                      ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40'
-                      : 'border-rose-300 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'
+                      ? 'border-[#34C759]/30 bg-[#34C759]/10'
+                      : 'border-[#FF3B30]/25 bg-[#FF3B30]/10'
                   )}
                 >
-                  <div className="flex items-center gap-2 font-bold">
+                  <div className="flex items-center gap-2 text-[14px] font-semibold">
                     {quizResult.isCorrect ? (
-                      <CheckCircle2 className="size-5 text-emerald-600" />
+                      <CheckCircle2 className="size-4 text-[#248A3D] dark:text-[#30D158]" />
                     ) : (
-                      <XCircle className="size-5 text-rose-600" />
+                      <XCircle className="size-4 text-[#FF3B30]" />
                     )}
-                    <span>{quizResult.isCorrect ? 'Tama!' : 'Close — check the spelling:'}</span>
+                    <span>{quizResult.isCorrect ? 'Tama!' : 'Check the spelling:'}</span>
                   </div>
                   {!quizResult.isCorrect && (
-                    <div className="mt-2 rounded-xl bg-white p-2.5 dark:bg-midnight-900">
+                    <div className="mt-2 rounded-[10px] bg-white p-2.5 dark:bg-[#1C1C1E]">
                       <DiffDisplay tokens={quizResult.diffTokens} />
                     </div>
                   )}
-                  <div className="mt-2 text-base font-bold text-slate-900 dark:text-slate-50">
+                  <div className="mt-2 text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     <InteractiveTagalogText plain={currentQuizCard.tagalog} />
                   </div>
-                  <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
-                    <strong>{currentQuizCard.speakerName}&apos;s note:</strong> {currentQuizCard.explanation}
+                  <p className="mt-1 text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                    <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {currentQuizCard.speakerName}:
+                    </span>{' '}
+                    {currentQuizCard.explanation}
                   </p>
                 </div>
               )}
@@ -441,36 +433,31 @@ export const VoiceStudioView: React.FC = () => {
 
       {mode === 'studio' && (
         <>
-          <form
-            onSubmit={handleSaveLesson}
-            className="rounded-3xl border-2 border-amber-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900"
-          >
+          <form onSubmit={handleSaveLesson} className="apple-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
+                <h2 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                   Record a new phrase
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Hit the mic, say it naturally, and jot down a short note on how to use it.
+                <p className="text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+                  Tap record, say it naturally, and add a short note on how to use it.
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Name:
+                <label className="text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+                  Speaker
                 </label>
                 <input
                   type="text"
                   value={speakerName}
                   onChange={(e) => setSpeakerName(e.target.value)}
-                  className="w-28 rounded-xl border-2 border-rose-200 bg-rose-50/50 px-2.5 py-1 text-xs font-semibold text-rose-900 focus:border-rose-400 focus:outline-none dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200"
+                  className="w-28 rounded-[10px] border border-black/[0.09] bg-ivory-50 px-3 py-1 text-[13px] font-medium text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
                 />
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Try one of these:
-              </span>
+              <span className="text-[12px] text-[#86868B]">Suggestions:</span>
               {STARTER_IDEAS.map((idea) => (
                 <button
                   key={idea.tl}
@@ -481,41 +468,42 @@ export const VoiceStudioView: React.FC = () => {
                     setExplanation(idea.tip);
                     setCategory(idea.cat);
                   }}
-                  className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-950 hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
+                  className="rounded-full bg-black/[0.045] px-3 py-1 text-[12px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.08] dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14]"
                 >
                   {idea.tl}
                 </button>
               ))}
             </div>
 
-            <div className="mt-5 grid gap-5 lg:grid-cols-12">
-              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 p-5 text-center lg:col-span-5 dark:border-rose-900/60 dark:bg-rose-950/20">
+            <div className="mt-5 grid gap-6 lg:grid-cols-12">
+              {/* Apple Voice Memos Recorder Surface */}
+              <div className="flex flex-col items-center justify-center rounded-[18px] bg-ivory-50 p-6 text-center lg:col-span-5 dark:bg-[#2C2C2E]/70">
                 {!isRecording ? (
                   <button
                     type="button"
                     onClick={() => void startRecording()}
-                    className="flex size-24 items-center justify-center rounded-full border-b-4 border-rose-700 bg-rose-500 text-white shadow-md transition-transform hover:scale-105 hover:bg-rose-600 active:translate-y-0.5"
+                    className="flex size-[76px] items-center justify-center rounded-full border-4 border-black/[0.1] bg-[#FF3B30] text-white shadow-sm transition-transform hover:scale-105 active:scale-95 dark:border-white/[0.18]"
                     aria-label="Start recording microphone"
                   >
-                    <Mic className="size-10" />
+                    <Mic className="size-8" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={stopRecording}
-                    className="flex size-24 animate-pulse items-center justify-center rounded-full border-b-4 border-rose-900 bg-rose-600 text-white shadow-md"
+                    className="flex size-[76px] animate-pulse items-center justify-center rounded-full border-4 border-[#FF3B30]/35 bg-[#FF3B30] text-white"
                     aria-label="Stop recording microphone"
                   >
-                    <Square className="size-9 fill-current" />
+                    <Square className="size-7 fill-current" />
                   </button>
                 )}
 
-                <div className="mt-3 text-sm font-semibold text-slate-800 tabular-nums dark:text-slate-100">
+                <div className="mt-3 text-[13px] font-medium text-[#1D1D1F] tabular-nums dark:text-[#F5F5F7]">
                   {isRecording
-                    ? `Recording 0:${String(elapsedSec).padStart(2, '0')} — tap to stop`
+                    ? `Recording 0:${String(elapsedSec).padStart(2, '0')} · tap to stop`
                     : audioDataUrl
-                      ? `Recorded (0:${String(elapsedSec).padStart(2, '0')})`
-                      : 'Tap mic to record'}
+                      ? `Recorded · 0:${String(elapsedSec).padStart(2, '0')}`
+                      : 'Tap to record'}
                 </div>
 
                 {audioDataUrl && !isRecording && (
@@ -523,21 +511,21 @@ export const VoiceStudioView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => playRecordedAudio(audioDataUrl, 1.0)}
-                      className="inline-flex items-center gap-1 rounded-xl border-b-2 border-teal-700 bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white"
+                      className="apple-btn-primary px-3.5 py-1.5 text-[12px]"
                     >
                       <Play className="size-3.5 fill-current" /> Play 1.0x
                     </button>
                     <button
                       type="button"
                       onClick={() => playRecordedAudio(audioDataUrl, 0.75)}
-                      className="rounded-xl border-2 border-teal-200 bg-white px-3 py-1.5 text-xs font-semibold text-teal-800 dark:border-teal-800 dark:bg-midnight-900 dark:text-teal-300"
+                      className="apple-btn-secondary px-3 py-1.5 text-[12px]"
                     >
-                      0.75x slow
+                      0.75x Slow
                     </button>
                     <button
                       type="button"
                       onClick={() => setAudioDataUrl(null)}
-                      className="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-300"
+                      className="apple-btn-secondary px-3 py-1.5 text-[12px]"
                     >
                       Redo
                     </button>
@@ -547,7 +535,7 @@ export const VoiceStudioView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => audioUploadRef.current?.click()}
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:underline dark:text-rose-300"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
                 >
                   <Upload className="size-3.5" />
                   Upload audio file (.mp3 / .m4a / .wav)
@@ -561,15 +549,15 @@ export const VoiceStudioView: React.FC = () => {
                 />
 
                 {micError && (
-                  <p className="mt-2 rounded-xl bg-white px-3 py-1.5 text-xs font-medium text-rose-700 dark:bg-midnight-900 dark:text-rose-300">
+                  <p className="mt-2.5 rounded-[12px] bg-[#FF3B30]/10 px-3 py-1.5 text-[12px] text-[#FF3B30]">
                     {micError}
                   </p>
                 )}
               </div>
 
-              <div className="space-y-3 lg:col-span-7">
+              <div className="space-y-3.5 lg:col-span-7">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label className="mb-1 block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">
                     Tagalog phrase
                   </label>
                   <input
@@ -578,12 +566,12 @@ export const VoiceStudioView: React.FC = () => {
                     value={tagalog}
                     onChange={(e) => setTagalog(e.target.value)}
                     placeholder="Kumain ka na ba, mahal?"
-                    className="w-full rounded-2xl border-2 border-amber-200/80 bg-ivory-50 px-4 py-2.5 text-sm font-medium text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+                    className="w-full rounded-[12px] border border-black/[0.09] bg-ivory-50 px-3.5 py-2.5 text-[14px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <label className="mb-1 block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">
                     English meaning
                   </label>
                   <input
@@ -592,20 +580,20 @@ export const VoiceStudioView: React.FC = () => {
                     value={english}
                     onChange={(e) => setEnglish(e.target.value)}
                     placeholder="Have you eaten yet, love?"
-                    className="w-full rounded-2xl border-2 border-amber-200/80 bg-ivory-50 px-4 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+                    className="w-full rounded-[12px] border border-black/[0.09] bg-ivory-50 px-3.5 py-2.5 text-[14px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    Explanation or tip
+                  <label className="mb-1 block text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    Note or pronunciation tip
                   </label>
                   <textarea
                     rows={3}
                     value={explanation}
                     onChange={(e) => setExplanation(e.target.value)}
                     placeholder="When to say it, tone, or pronunciation note..."
-                    className="w-full rounded-2xl border-2 border-amber-200/80 bg-ivory-50 px-4 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+                    className="w-full rounded-[12px] border border-black/[0.09] bg-ivory-50 px-3.5 py-2.5 text-[14px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
                   />
                 </div>
 
@@ -616,10 +604,10 @@ export const VoiceStudioView: React.FC = () => {
                       type="button"
                       onClick={() => setCategory(c.id)}
                       className={cn(
-                        'rounded-full border px-3 py-1 text-xs font-semibold transition-colors',
+                        'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
                         category === c.id
-                          ? 'border-slate-900 bg-slate-900 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950'
-                          : c.pill
+                          ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#1D1D1F]'
+                          : 'bg-black/[0.05] text-[#6E6E73] hover:bg-black/[0.08] dark:bg-white/[0.08] dark:text-[#98989D]'
                       )}
                     >
                       {c.label}
@@ -631,10 +619,9 @@ export const VoiceStudioView: React.FC = () => {
                   <button
                     type="submit"
                     disabled={!audioDataUrl || !tagalog.trim() || !english.trim() || isRecording}
-                    className="inline-flex items-center gap-2 rounded-2xl border-b-4 border-rose-700 bg-rose-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-rose-600 active:translate-y-0.5 disabled:opacity-45"
+                    className="apple-btn-primary px-6 py-2.5"
                   >
-                    <Heart className="size-4 fill-current" />
-                    Save recording
+                    Save Recording
                   </button>
                 </div>
               </div>
@@ -643,19 +630,19 @@ export const VoiceStudioView: React.FC = () => {
 
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
-                  Saved recordings ({voiceRecordings.length})
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="text-[20px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  Saved ({voiceRecordings.length})
                 </h2>
                 <div className="flex flex-wrap gap-1">
                   <button
                     type="button"
                     onClick={() => setFilterCat('all')}
                     className={cn(
-                      'rounded-full px-2.5 py-1 text-xs font-semibold',
+                      'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
                       filterCat === 'all'
-                        ? 'bg-teal-600 text-white'
-                        : 'bg-white text-slate-600 dark:bg-midnight-900 dark:text-slate-300'
+                        ? 'bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                        : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]'
                     )}
                   >
                     All
@@ -666,10 +653,10 @@ export const VoiceStudioView: React.FC = () => {
                       type="button"
                       onClick={() => setFilterCat(c.id)}
                       className={cn(
-                        'rounded-full px-2.5 py-1 text-xs font-semibold',
+                        'rounded-full px-3 py-1 text-[12px] font-medium transition-colors',
                         filterCat === c.id
-                          ? 'bg-teal-600 text-white'
-                          : 'bg-white text-slate-600 dark:bg-midnight-900 dark:text-slate-300'
+                          ? 'bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                          : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]'
                       )}
                     >
                       {c.label}
@@ -682,16 +669,16 @@ export const VoiceStudioView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportVoicePack}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-amber-400 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+                  className="apple-btn-secondary px-3.5 py-1.5 text-[12px]"
                 >
-                  <Download className="size-3.5" /> Export pack
+                  <Download className="size-3.5" /> Export Pack
                 </button>
                 <button
                   type="button"
                   onClick={() => packImportRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-amber-400 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+                  className="apple-btn-secondary px-3.5 py-1.5 text-[12px]"
                 >
-                  <Upload className="size-3.5" /> Import pack
+                  <Upload className="size-3.5" /> Import Pack
                 </button>
                 <input
                   ref={packImportRef}
@@ -704,13 +691,15 @@ export const VoiceStudioView: React.FC = () => {
             </div>
 
             {visibleRecordings.length === 0 ? (
-              <div className="rounded-3xl border-2 border-dashed border-rose-200 bg-white p-10 text-center dark:border-rose-900/50 dark:bg-midnight-900">
-                <TarsiMascot mood="listening" size="md" className="mx-auto" />
-                <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-                  Nothing recorded yet
+              <div className="apple-card p-10 text-center">
+                <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-black/[0.05] text-[#86868B] dark:bg-white/[0.08]">
+                  <Mic className="size-5" />
+                </div>
+                <h3 className="mt-3 text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  No recordings yet
                 </h3>
-                <p className="mx-auto mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
-                  Pick a starter phrase above or type anything she wants to teach you, then tap the mic.
+                <p className="mx-auto mt-1 max-w-md text-[13px] text-[#6E6E73] dark:text-[#98989D]">
+                  Pick a suggestion above or type any phrase she wants to teach you, then tap record.
                 </p>
               </div>
             ) : (
@@ -718,16 +707,13 @@ export const VoiceStudioView: React.FC = () => {
                 {visibleRecordings.map((rec) => {
                   const catInfo = CATEGORIES.find((c) => c.id === rec.category) ?? CATEGORIES[0];
                   return (
-                    <article
-                      key={rec.id}
-                      className="rounded-3xl border-2 border-rose-200/70 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900"
-                    >
+                    <article key={rec.id} className="apple-card p-5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-800 dark:bg-rose-950 dark:text-rose-200">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF2D55]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF2D55]">
                             <Heart className="size-3 fill-current" /> {rec.speakerName}
                           </span>
-                          <span className={cn('rounded-full border px-2 py-0.5 text-[11px] font-semibold', catInfo.pill)}>
+                          <span className="rounded-full bg-black/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]">
                             {catInfo.label}
                           </span>
                         </div>
@@ -735,20 +721,20 @@ export const VoiceStudioView: React.FC = () => {
                           type="button"
                           onClick={() => deleteVoiceRecording(rec.id)}
                           aria-label={`Delete ${rec.tagalog}`}
-                          className="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-full p-1 text-[#86868B] hover:bg-[#FF3B30]/10 hover:text-[#FF3B30]"
                         >
                           <Trash2 className="size-4" />
                         </button>
                       </div>
 
-                      <div className="mt-3 font-display text-xl font-bold text-slate-900 dark:text-slate-50">
+                      <div className="mt-3 text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                         <InteractiveTagalogText plain={rec.tagalog} stressed={rec.tagalogStressed} />
                       </div>
-                      <div className="mt-0.5 text-sm font-medium text-teal-700 dark:text-teal-300">
+                      <div className="mt-0.5 text-[13px] text-[#6E6E73] dark:text-[#98989D]">
                         {rec.english}
                       </div>
 
-                      <p className="mt-2 rounded-2xl bg-amber-50/70 p-3 text-xs leading-relaxed text-slate-700 dark:bg-midnight-950 dark:text-slate-300">
+                      <p className="mt-2.5 rounded-[12px] bg-ivory-50 p-3 text-[12px] leading-relaxed text-[#6E6E73] dark:bg-[#2C2C2E] dark:text-[#98989D]">
                         {rec.explanation}
                       </p>
 
@@ -756,14 +742,14 @@ export const VoiceStudioView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => playRecordedAudio(rec.audioDataUrl, 1.0)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border-b-2 border-rose-700 bg-rose-500 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-600"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#FF2D55] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:opacity-90"
                         >
                           <Volume2 className="size-3.5" /> Play
                         </button>
                         <button
                           type="button"
                           onClick={() => playRecordedAudio(rec.audioDataUrl, 0.75)}
-                          className="rounded-xl border-2 border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-800 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200"
+                          className="apple-btn-secondary px-3 py-1.5 text-[12px]"
                         >
                           0.75x
                         </button>
@@ -782,7 +768,7 @@ export const VoiceStudioView: React.FC = () => {
                               })
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-xl border-2 border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
+                          className="apple-pill-get inline-flex items-center gap-1 px-3 py-1.5 text-[12px]"
                         >
                           <Plus className="size-3.5" /> Flashcard
                         </button>
@@ -796,7 +782,7 @@ export const VoiceStudioView: React.FC = () => {
                               'Her Voice Notes'
                             )
                           }
-                          className="inline-flex items-center gap-1 rounded-xl border-2 border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+                          className="apple-btn-secondary inline-flex items-center gap-1 px-3 py-1.5 text-[12px]"
                         >
                           <StickyNote className="size-3.5" /> Note
                         </button>

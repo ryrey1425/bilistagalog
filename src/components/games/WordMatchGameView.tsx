@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Flame, Heart, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Flame, Heart, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { playSfx } from '../../engine/audio';
-import { TarsiMascot } from '../shared/TarsiMascot';
 import { cn } from '../../utils/cn';
 
 interface MatchPair {
@@ -177,53 +176,53 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-teal-700 dark:text-slate-300"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
         >
           <ArrowLeft className="size-4" />
-          Back to Games &amp; Quizzes
+          Games &amp; Tests
         </button>
 
-        <div className="flex items-center gap-2 text-xs font-bold tabular-nums">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-            <Timer className="size-3.5" /> {seconds}s
+        <div className="flex items-center gap-2 text-[12px] font-medium tabular-nums">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1 text-[#1D1D1F] dark:bg-white/[0.08] dark:text-[#F5F5F7]">
+            <Timer className="size-3.5 text-[#6E6E73]" /> {seconds}s
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-rose-800 dark:bg-rose-950 dark:text-rose-200">
-            <Flame className="size-3.5" /> {combo}x Streak
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1 text-[#1D1D1F] dark:bg-white/[0.08] dark:text-[#F5F5F7]">
+            <Flame className="size-3.5 text-[#FF9500]" /> {combo}x
           </span>
         </div>
       </div>
 
       {/* Deck Picker */}
-      <div className="rounded-3xl border-2 border-amber-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <div className="apple-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
+            <h1 className="text-[24px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
               Word Match
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-[13px] text-[#6E6E73] dark:text-[#98989D]">
               Tap a Tagalog phrase to hear it, then tap its English match.
             </p>
           </div>
           <button
             type="button"
             onClick={() => resetBoard(activeDeck)}
-            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+            className="apple-btn-secondary px-3.5 py-1.5 text-[12px]"
           >
             <RotateCcw className="size-3.5" /> Shuffle
           </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {allDecks.map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => setDeckId(d.id)}
               className={cn(
-                'rounded-full border-2 px-3.5 py-1.5 text-xs font-bold transition-colors',
+                'rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors',
                 d.id === deckId
-                  ? 'border-teal-600 bg-teal-500 text-white'
-                  : 'border-amber-200/70 bg-ivory-50 text-slate-700 hover:border-teal-400 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200'
+                  ? 'bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                  : 'bg-black/[0.05] text-[#6E6E73] hover:bg-black/[0.08] dark:bg-white/[0.08] dark:text-[#98989D]'
               )}
             >
               {d.label}
@@ -233,19 +232,21 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
       </div>
 
       {won ? (
-        <div className="rounded-3xl border-2 border-emerald-300 bg-white p-8 text-center shadow-sm dark:border-emerald-800 dark:bg-midnight-900">
-          <TarsiMascot mood="cheering" size="lg" className="mx-auto" />
-          <h2 className="mt-3 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-            Panálò! Board Cleared in {seconds}s!
+        <div className="apple-card p-8 text-center">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#34C759]/15 text-[#34C759]">
+            <CheckCircle2 className="size-6" />
+          </div>
+          <h2 className="mt-3 text-[22px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Board cleared in {seconds}s
           </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            You earned <strong className="text-teal-700 dark:text-teal-300">+30 Bonus XP</strong>!
+          <p className="mt-1 text-[14px] text-[#6E6E73] dark:text-[#98989D]">
+            You earned <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">+30 XP</strong>.
           </p>
-          <div className="mt-5 flex justify-center gap-3">
+          <div className="mt-5 flex justify-center gap-2.5">
             <button
               type="button"
               onClick={() => resetBoard(activeDeck)}
-              className="inline-flex items-center gap-1.5 rounded-2xl border-b-4 border-teal-700 bg-teal-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600"
+              className="apple-btn-primary px-6 py-2.5"
             >
               <Sparkles className="size-4" /> Play Again
             </button>
@@ -255,8 +256,8 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
         <div className="grid gap-4 sm:grid-cols-2">
           {/* Tagalog Column */}
           <div className="space-y-2.5">
-            <div className="px-1 text-xs font-extrabold uppercase text-teal-700 dark:text-teal-300">
-              Tagalog (Tap to hear!)
+            <div className="px-1 text-[11px] font-semibold uppercase text-[#86868B]">
+              Tagalog · Tap to hear
             </div>
             {leftOrder.map((p) => {
               const matched = matchedIds.has(p.id);
@@ -268,22 +269,22 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
                   disabled={matched}
                   onClick={() => tapLeft(p.id)}
                   className={cn(
-                    'flex w-full items-center justify-between rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left text-base font-bold transition-all duration-150',
+                    'flex w-full items-center justify-between rounded-[16px] border px-4 py-3.5 text-left text-[15px] font-semibold transition-all duration-150',
                     matched
-                      ? 'border-emerald-200 bg-emerald-50/60 text-emerald-700 opacity-50 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-400'
+                      ? 'border-[#34C759]/30 bg-[#34C759]/10 text-[#248A3D] opacity-55 dark:text-[#30D158]'
                       : selected && wrongFlash
-                        ? 'border-rose-500 bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200'
+                        ? 'border-[#FF3B30] bg-[#FF3B30]/10 text-[#FF3B30]'
                         : selected
-                          ? 'scale-[1.02] border-teal-600 bg-teal-50 text-teal-950 dark:bg-teal-950/60 dark:text-teal-100'
-                          : 'border-amber-200/80 bg-white text-slate-900 hover:border-teal-400 active:translate-y-0.5 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-100'
+                          ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3] ring-2 ring-[#0071E3]/20 dark:border-[#0A84FF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]'
+                          : 'border-black/[0.07] bg-white text-[#1D1D1F] shadow-sm hover:border-black/[0.15] dark:border-white/[0.09] dark:bg-[#1C1C1E] dark:text-[#F5F5F7]'
                   )}
                 >
                   <span>
                     {settings.diacriticMode === 'learner' ? p.tlStressed : p.tl}
                   </span>
-                  {matched && <Trophy className="size-4 text-emerald-600" />}
+                  {matched && <Trophy className="size-4 text-[#34C759]" />}
                   {!matched && deckId === 'mahal-voice' && (
-                    <Heart className="size-4 text-rose-500" />
+                    <Heart className="size-4 text-[#FF2D55]" />
                   )}
                 </button>
               );
@@ -292,7 +293,7 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
 
           {/* English Column */}
           <div className="space-y-2.5">
-            <div className="px-1 text-xs font-extrabold uppercase text-amber-700 dark:text-amber-300">
+            <div className="px-1 text-[11px] font-semibold uppercase text-[#86868B]">
               English Match
             </div>
             {rightOrder.map((p) => {
@@ -305,18 +306,18 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
                   disabled={matched}
                   onClick={() => tapRight(p.id)}
                   className={cn(
-                    'flex w-full items-center justify-between rounded-2xl border-2 border-b-4 px-4 py-3.5 text-left text-base font-semibold transition-all duration-150',
+                    'flex w-full items-center justify-between rounded-[16px] border px-4 py-3.5 text-left text-[15px] font-medium transition-all duration-150',
                     matched
-                      ? 'border-emerald-200 bg-emerald-50/60 text-emerald-700 opacity-50 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-400'
+                      ? 'border-[#34C759]/30 bg-[#34C759]/10 text-[#248A3D] opacity-55 dark:text-[#30D158]'
                       : selected && wrongFlash
-                        ? 'border-rose-500 bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200'
+                        ? 'border-[#FF3B30] bg-[#FF3B30]/10 text-[#FF3B30]'
                         : selected
-                          ? 'scale-[1.02] border-amber-500 bg-amber-50 text-amber-950 dark:bg-amber-950/60 dark:text-amber-100'
-                          : 'border-amber-200/80 bg-white text-slate-800 hover:border-amber-400 active:translate-y-0.5 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200'
+                          ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3] ring-2 ring-[#0071E3]/20 dark:border-[#0A84FF] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]'
+                          : 'border-black/[0.07] bg-white text-[#1D1D1F] shadow-sm hover:border-black/[0.15] dark:border-white/[0.09] dark:bg-[#1C1C1E] dark:text-[#F5F5F7]'
                   )}
                 >
                   <span>{p.en}</span>
-                  {matched && <Sparkles className="size-4 text-emerald-600" />}
+                  {matched && <Sparkles className="size-4 text-[#34C759]" />}
                 </button>
               );
             })}

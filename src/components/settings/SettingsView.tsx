@@ -121,17 +121,17 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-14">
       <div>
-        <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+        <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
           Settings
         </h1>
-        <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-          Everything works offline without an account or API key. Adjust display, audio, backups, or add an optional AI key below.
+        <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+          Everything works offline without an account or API key. Customize display, audio, backups, or add an optional AI key below.
         </p>
       </div>
 
       {/* Linguistic & Grading Preferences */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
-        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+      <section className="apple-card p-6">
+        <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
           Display and grading
         </h2>
         <div className="mt-4 divide-y divide-ivory-200 dark:divide-slate-800">
@@ -166,13 +166,22 @@ export const SettingsView: React.FC = () => {
                 Highlight Emerald (Ang), Sky (Ng), Amber (Sa), Violet (Enclitics), and Rose (Linkers/Negators).
               </div>
             </div>
-            <input
-              type="checkbox"
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.colorGrammar}
               aria-label="Toggle color-coded grammar alignment"
-              checked={settings.colorGrammar}
-              onChange={(e) => updateSettings({ colorGrammar: e.target.checked })}
-              className="size-4 accent-emerald-700"
-            />
+              onClick={() => updateSettings({ colorGrammar: !settings.colorGrammar })}
+              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                settings.colorGrammar ? 'bg-[#34C759]' : 'bg-black/[0.16] dark:bg-white/[0.2]'
+              }`}
+            >
+              <span
+                className={`inline-block size-5 rounded-full bg-white shadow-sm transition-transform ${
+                  settings.colorGrammar ? 'translate-x-[22px]' : 'translate-x-[2px]'
+                }`}
+              />
+            </button>
           </div>
 
           <div className="flex items-center justify-between gap-4 py-3">
@@ -184,13 +193,22 @@ export const SettingsView: React.FC = () => {
                 When OFF (recommended), natural contractions like &ldquo;meron&rdquo;, &ldquo;&apos;di&rdquo;, and &ldquo;kelangan&rdquo; are accepted.
               </div>
             </div>
-            <input
-              type="checkbox"
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.strictFormalGrading}
               aria-label="Toggle strict formal grading"
-              checked={settings.strictFormalGrading}
-              onChange={(e) => updateSettings({ strictFormalGrading: e.target.checked })}
-              className="size-4 accent-emerald-700"
-            />
+              onClick={() => updateSettings({ strictFormalGrading: !settings.strictFormalGrading })}
+              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                settings.strictFormalGrading ? 'bg-[#34C759]' : 'bg-black/[0.16] dark:bg-white/[0.2]'
+              }`}
+            >
+              <span
+                className={`inline-block size-5 rounded-full bg-white shadow-sm transition-transform ${
+                  settings.strictFormalGrading ? 'translate-x-[22px]' : 'translate-x-[2px]'
+                }`}
+              />
+            </button>
           </div>
 
           <div className="flex items-center justify-between gap-4 py-3">
@@ -216,8 +234,8 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Audio & Web Speech API */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
-        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+      <section className="apple-card p-6">
+        <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
           Voice and sounds
         </h2>
 
@@ -236,7 +254,7 @@ export const SettingsView: React.FC = () => {
             <button
               type="button"
               onClick={() => speak('Magandang araw po! Kumusta ka na?')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+              className="apple-btn-primary px-4 py-1.5 text-[12px]"
             >
               <Volume2 className="size-3.5" />
               Test Voice
@@ -252,16 +270,16 @@ export const SettingsView: React.FC = () => {
                 Switch between 0.75x Slow learner articulation and 1.0x Normal cadence.
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex rounded-full bg-black/[0.06] p-1 dark:bg-white/[0.09]">
               {([0.75, 1.0] as const).map((rate) => (
                 <button
                   key={rate}
                   type="button"
                   onClick={() => updateSettings({ speechRate: rate })}
-                  className={`rounded-xl border px-3.5 py-1.5 font-mono text-xs font-bold ${
+                  className={`rounded-full px-3.5 py-1 font-mono text-[12px] font-medium transition-all ${
                     settings.speechRate === rate
-                      ? 'border-emerald-600 bg-emerald-700 text-white'
-                      : 'border-ivory-300 bg-ivory-50 text-slate-700 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-300'
+                      ? 'bg-white text-[#1D1D1F] shadow-sm dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] dark:text-[#98989D]'
                   }`}
                 >
                   {rate === 0.75 ? '0.75x Slow' : '1.0x Normal'}
@@ -287,23 +305,32 @@ export const SettingsView: React.FC = () => {
               >
                 Test Chime
               </button>
-              <input
-                type="checkbox"
+              <button
+                type="button"
+                role="switch"
+                aria-checked={settings.soundEnabled}
                 aria-label="Enable Web Audio sound effects"
-                checked={settings.soundEnabled}
-                onChange={(e) => updateSettings({ soundEnabled: e.target.checked })}
-                className="size-4 accent-emerald-700"
-              />
+                onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                  settings.soundEnabled ? 'bg-[#34C759]' : 'bg-black/[0.16] dark:bg-white/[0.2]'
+                }`}
+              >
+                <span
+                  className={`inline-block size-5 rounded-full bg-white shadow-sm transition-transform ${
+                    settings.soundEnabled ? 'translate-x-[22px]' : 'translate-x-[2px]'
+                  }`}
+                />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
       {/* Local Persistence: Export / Import JSON Backup */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <section className="apple-card p-6">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="size-5 text-emerald-700 dark:text-emerald-400" />
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+          <ShieldCheck className="size-5 text-[#0071E3] dark:text-[#409CFF]" />
+          <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             Backups and saved data
           </h2>
         </div>
@@ -315,18 +342,18 @@ export const SettingsView: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleExport()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+            className="apple-btn-primary px-4 py-2 text-[12px]"
           >
-            <Download className="size-4" />
+            <Download className="size-3.5" />
             Export Backup (.json)
           </button>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-ivory-300 bg-ivory-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-ivory-100 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200"
+            className="apple-btn-secondary px-4 py-2 text-[12px]"
           >
-            <Upload className="size-4" />
+            <Upload className="size-3.5" />
             Import Backup (.json)
           </button>
           <input
@@ -386,10 +413,10 @@ export const SettingsView: React.FC = () => {
       </section>
 
       {/* Optional BYOK AI Tutor */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <section className="apple-card p-6">
         <div className="flex items-center gap-2">
-          <Bot className="size-5 text-emerald-700 dark:text-emerald-400" />
-          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+          <Bot className="size-5 text-[#0071E3] dark:text-[#409CFF]" />
+          <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             AI tutor (optional)
           </h2>
         </div>

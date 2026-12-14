@@ -5,7 +5,6 @@ import {
   Pin,
   Plus,
   Search,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -126,23 +125,22 @@ export const NotesView: React.FC = () => {
     <div className="mx-auto max-w-6xl space-y-5 pb-12">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Study notes
+          <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
+            Notes
           </h1>
-          <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            Jot down grammar rules, phrases, or tips from your partner as you go. Saved in your browser and included in JSON backups. Press <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Alt+N</kbd> anywhere for the quick notepad.
+          <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+            Jot down grammar rules, phrases, or tips from your partner as you go. Press <kbd className="rounded bg-black/[0.06] px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.1]">Alt+N</kbd> anywhere for quick notes.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {NOTE_TEMPLATES.map((tpl) => (
             <button
               key={tpl.label}
               type="button"
               onClick={() => createNote(tpl)}
-              className="inline-flex items-center gap-1 rounded-xl border border-ivory-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-800 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+              className="apple-btn-secondary px-3 py-1.5 text-[12px]"
             >
-              <Sparkles className="size-3.5 text-amber-600 dark:text-amber-400" />
               + {tpl.label}
             </button>
           ))}
@@ -166,9 +164,9 @@ export const NotesView: React.FC = () => {
             <button
               type="button"
               onClick={() => createNote()}
-              className="inline-flex items-center gap-1 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              className="apple-btn-primary px-3.5 py-2 text-[12px]"
             >
-              <Plus className="size-4" />
+              <Plus className="size-3.5" />
               New
             </button>
           </div>
@@ -182,8 +180,8 @@ export const NotesView: React.FC = () => {
                 className={cn(
                   'w-full rounded-xl border p-3.5 text-left transition-colors',
                   n.id === selectedId
-                    ? 'border-emerald-500 bg-emerald-50/70 dark:border-emerald-600 dark:bg-emerald-950/30'
-                    : 'border-ivory-200 bg-white hover:border-ivory-300 dark:border-slate-800 dark:bg-midnight-900 dark:hover:border-slate-700'
+                    ? 'border-[#0071E3] bg-[#0071E3]/[0.07] dark:border-[#0A84FF] dark:bg-[#0A84FF]/15'
+                    : 'border-black/[0.06] bg-white hover:border-black/[0.12] dark:border-white/[0.08] dark:bg-[#1C1C1E]'
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -275,10 +273,10 @@ export const NotesView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleSaveCurrent}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                    className="apple-btn-primary px-3.5 py-1.5 text-[12px]"
                   >
                     <Check className="size-3.5" />
-                    Save Note
+                    Save
                   </button>
                 </div>
               </div>

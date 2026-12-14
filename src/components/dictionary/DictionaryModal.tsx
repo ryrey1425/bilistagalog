@@ -40,26 +40,26 @@ export const DictionaryModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 p-4 pt-[10dvh]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 p-4 pt-[10dvh] backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setDictionaryModalOpen(false);
       }}
     >
       <div
         role="dialog"
-        aria-label="Universal Tagalog Dictionary Quick Lookup"
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-ivory-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-midnight-900"
+        aria-label="Spotlight Tagalog Dictionary Search"
+        className="w-full max-w-2xl overflow-hidden rounded-[22px] border border-black/[0.09] bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-white/[0.12] dark:bg-[#1C1C1E]/95"
       >
-        {/* Search Input */}
-        <div className="flex items-center gap-2 border-b border-ivory-200 px-4 py-3 dark:border-slate-800">
-          <Search className="size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+        {/* Spotlight Search Input */}
+        <div className="flex items-center gap-3 border-b border-black/[0.06] px-5 py-3.5 dark:border-white/[0.08]">
+          <Search className="size-4 shrink-0 text-[#86868B]" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder='Search Tagalog, English, or inflected verbs ("magsusulat", "kinain", "sulatan")...'
-            className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-slate-100"
+            placeholder='Search Tagalog, English, or any verb ("magsusulat", "kinain")...'
+            className="flex-1 bg-transparent text-[15px] text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none dark:text-[#F5F5F7]"
           />
           <button
             type="button"
@@ -67,15 +67,15 @@ export const DictionaryModal: React.FC = () => {
               setDictionaryModalOpen(false);
               navigate('dictionary');
             }}
-            className="hidden rounded-lg px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 sm:inline dark:text-emerald-400 dark:hover:bg-emerald-950/50"
+            className="hidden rounded-full px-2.5 py-1 text-[12px] font-medium text-[#0071E3] hover:bg-[#0071E3]/10 sm:inline dark:text-[#409CFF]"
           >
-            Full Hub
+            Open Dictionary
           </button>
           <button
             type="button"
             onClick={() => setDictionaryModalOpen(false)}
             aria-label="Close dictionary search"
-            className="rounded-lg p-1 text-slate-400 hover:bg-ivory-100 dark:hover:bg-slate-800"
+            className="rounded-full p-1 text-[#86868B] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
           >
             <X className="size-4" />
           </button>
@@ -153,7 +153,7 @@ export const DictionaryModal: React.FC = () => {
                       })
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-800"
+                  className="apple-pill-get inline-flex items-center gap-1 px-2.5 py-1 text-[11px]"
                 >
                   <Plus className="size-3" />
                   SRS

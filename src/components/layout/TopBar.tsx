@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookMarked, Flame, Heart, Menu, Mic, Search, Sparkles } from 'lucide-react';
+import { BookMarked, Flame, Menu, Mic, Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 interface TopBarProps {
@@ -20,13 +20,13 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
   const level = Math.floor(progress.xp / 250) + 1;
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b-2 border-amber-200/60 bg-ivory-50/95 px-4 py-2.5 backdrop-blur-sm lg:px-8 dark:border-slate-800 dark:bg-midnight-950/95">
-      <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-black/[0.06] bg-ivory-50/85 px-5 backdrop-blur-xl lg:px-10 dark:border-white/[0.08] dark:bg-midnight-950/85">
+      <div className="flex items-center gap-2.5">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="rounded-xl border-2 border-amber-200 bg-white p-2 text-slate-700 lg:hidden dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+          className="rounded-lg p-2 text-[#1D1D1F] hover:bg-black/[0.05] lg:hidden dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]"
         >
           <Menu className="size-4" />
         </button>
@@ -34,27 +34,25 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
         <button
           type="button"
           onClick={() => openDictionaryModal('')}
-          className="hidden items-center gap-2 whitespace-nowrap rounded-2xl border-2 border-amber-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:border-teal-400 hover:text-slate-800 sm:inline-flex dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-400"
+          className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-black/[0.05] px-3.5 py-1.5 text-[12px] font-medium text-[#6E6E73] transition-colors hover:bg-black/[0.08] hover:text-[#1D1D1F] sm:inline-flex dark:bg-white/[0.08] dark:text-[#98989D] dark:hover:bg-white/[0.12] dark:hover:text-[#F5F5F7]"
         >
-          <Search className="size-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+          <Search className="size-3.5 shrink-0" />
           <span>Search dictionary</span>
-          <kbd className="rounded-md bg-ivory-100 px-1.5 py-0.5 font-mono text-[10px] dark:bg-slate-800">
-            Ctrl+K
-          </kbd>
+          <kbd className="ml-1 font-mono text-[10px] opacity-65">Ctrl+K</kbd>
         </button>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() => navigate('voice-studio')}
-          title="Open Her Voice Notes"
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200"
+          title="Voice Notes"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]"
         >
-          <Mic className="size-3.5 shrink-0" />
-          <span className="hidden md:inline">Voice Notes</span>
-          <span className="inline-flex items-center gap-0.5 font-mono text-[11px] tabular-nums">
-            <Heart className="size-3 fill-current" /> {voiceRecordings.length}
+          <Mic className="size-3.5 shrink-0 text-[#FF2D55]" />
+          <span className="hidden md:inline">Voice</span>
+          <span className="text-[11px] text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+            {voiceRecordings.length}
           </span>
         </button>
 
@@ -62,31 +60,29 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
           type="button"
           onClick={() => setNotesDrawerOpen(!notesDrawerOpen)}
           title="Quick Notes (Alt+N)"
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-amber-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-400 hover:text-teal-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.05] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]"
         >
-          <BookMarked className="size-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+          <BookMarked className="size-3.5 shrink-0 text-[#6E6E73] dark:text-[#98989D]" />
           <span className="hidden sm:inline">Notes</span>
-          <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-300">
+          <span className="text-[11px] text-[#6E6E73] tabular-nums dark:text-[#98989D]">
             {notes.length}
           </span>
         </button>
 
-        <div
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-amber-300 bg-amber-100 px-2.5 py-1.5 text-xs font-semibold text-amber-900 tabular-nums dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
-          title="Daily streak"
-        >
-          <Flame className="size-3.5 shrink-0 fill-amber-500 text-amber-600" />
-          <span>{progress.streakDays}d</span>
-        </div>
+        <div className="mx-1 h-4 w-px bg-black/[0.08] dark:bg-white/[0.1]" />
 
         <div
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-teal-300 bg-teal-50 px-2.5 py-1.5 text-xs font-semibold text-teal-900 tabular-nums dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
-          title="Level and XP"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-black/[0.045] px-3 py-1 text-[12px] font-medium text-[#1D1D1F] tabular-nums dark:bg-white/[0.08] dark:text-[#F5F5F7]"
+          title="Daily streak and XP"
         >
-          <Sparkles className="size-3.5 shrink-0 text-teal-600 dark:text-teal-300" />
-          <span>Lv {level}</span>
-          <span className="opacity-40">·</span>
-          <span>{progress.xp} XP</span>
+          <span className="inline-flex items-center gap-1">
+            <Flame className="size-3.5 shrink-0 text-[#FF9500]" />
+            {progress.streakDays}d
+          </span>
+          <span className="text-[#86868B]">·</span>
+          <span className="text-[#6E6E73] dark:text-[#98989D]">
+            Lv {level} · {progress.xp} XP
+          </span>
         </div>
       </div>
     </header>

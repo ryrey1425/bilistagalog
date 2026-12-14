@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  FlaskConical,
   Plus,
   Search,
   StickyNote,
@@ -81,14 +80,13 @@ export const AffixLabView: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-14">
       <div>
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-          <FlaskConical className="size-3.5" />
-          {AFFIX_LAB_ROOTS.length} Common Roots
+        <div className="text-[12px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+          {AFFIX_LAB_ROOTS.length} High-Frequency Roots
         </div>
-        <h1 className="mt-2 font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+        <h1 className="mt-0.5 text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
           Word Builder
         </h1>
-        <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
           Pick a root word and toggle affixes (-um-, mag-, ma-, -in, i-, -an) to see how one Tagalog root turns into different verbs and tenses.
         </p>
       </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Heart, Mic, Play, RotateCcw, Square, Upload, X } from 'lucide-react';
+import { Mic, Play, RotateCcw, Square, Upload, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { normalizeTagalog } from '../../utils/diacritics';
 import { playRecordedAudio } from '../../engine/audio';
@@ -144,7 +144,7 @@ export const VoiceRecorderModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !isRecording) closeQuickVoiceRecorder();
       }}
@@ -152,19 +152,19 @@ export const VoiceRecorderModal: React.FC = () => {
       <div
         role="dialog"
         aria-label="Record real voice for this Tagalog phrase"
-        className="w-full max-w-md rounded-3xl border-2 border-rose-200 bg-white p-6 shadow-2xl dark:border-rose-900/60 dark:bg-midnight-900"
+        className="w-full max-w-md rounded-[24px] border border-black/[0.08] bg-white p-6 shadow-2xl dark:border-white/[0.1] dark:bg-[#1C1C1E]"
       >
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <div className="flex size-10 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
-              <Heart className="size-5 fill-current" />
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-[12px] bg-[#FF2D55] text-white">
+              <Mic className="size-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+              <h2 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Record voice
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Plays this recording instead of computer audio everywhere this phrase appears
+              <p className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                Replaces computer audio everywhere this phrase appears
               </p>
             </div>
           </div>
@@ -172,50 +172,50 @@ export const VoiceRecorderModal: React.FC = () => {
             type="button"
             onClick={closeQuickVoiceRecorder}
             aria-label="Close voice recorder"
-            className="rounded-xl p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-slate-800"
+            className="rounded-full p-1.5 text-[#86868B] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:hover:bg-white/[0.1]"
           >
             <X className="size-4" />
           </button>
         </div>
 
         {/* Phrase Display */}
-        <div className="mt-4 rounded-2xl border-2 border-amber-200/80 bg-amber-50/70 p-4 text-center dark:border-amber-900/50 dark:bg-amber-950/30">
-          <div className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
+        <div className="mt-4 rounded-[16px] bg-ivory-50 p-4 text-center dark:bg-[#2C2C2E]">
+          <div className="text-[18px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             {quickVoiceTarget.tagalogStressed ?? quickVoiceTarget.tagalog}
           </div>
-          <div className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <div className="mt-0.5 text-[12px] text-[#6E6E73] dark:text-[#98989D]">
             &ldquo;{quickVoiceTarget.english}&rdquo;
           </div>
         </div>
 
-        {/* Big Friendly Recorder Controls */}
+        {/* Apple Voice Memos Record Button */}
         <div className="mt-5 flex flex-col items-center gap-3">
           {!isRecording ? (
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="flex size-20 items-center justify-center rounded-full border-b-4 border-rose-700 bg-rose-500 text-white shadow-lg transition-transform hover:scale-105 hover:bg-rose-600 active:translate-y-0.5"
+              className="flex size-[68px] items-center justify-center rounded-full border-4 border-black/[0.1] bg-[#FF3B30] text-white shadow-sm transition-transform hover:scale-105 active:scale-95 dark:border-white/[0.16]"
               aria-label="Start recording voice"
             >
-              <Mic className="size-9" />
+              <Mic className="size-7" />
             </button>
           ) : (
             <button
               type="button"
               onClick={stopRecording}
-              className="flex size-20 animate-pulse items-center justify-center rounded-full border-b-4 border-rose-900 bg-rose-600 text-white shadow-lg"
+              className="flex size-[68px] animate-pulse items-center justify-center rounded-full border-4 border-[#FF3B30]/30 bg-[#FF3B30] text-white"
               aria-label="Stop recording voice"
             >
-              <Square className="size-8 fill-current" />
+              <Square className="size-6 fill-current" />
             </button>
           )}
 
-          <div className="text-xs font-bold text-slate-700 tabular-nums dark:text-slate-300">
+          <div className="text-[12px] font-medium text-[#6E6E73] tabular-nums dark:text-[#98989D]">
             {isRecording
-              ? `Recording... 0:${String(elapsedSec).padStart(2, '0')} (tap to stop)`
+              ? `Recording 0:${String(elapsedSec).padStart(2, '0')} · tap to stop`
               : audioDataUrl
-                ? `Recorded (0:${String(elapsedSec).padStart(2, '0')})`
-                : 'Tap the mic and read the phrase out loud'}
+                ? `Recorded · 0:${String(elapsedSec).padStart(2, '0')}`
+                : 'Tap to record'}
           </div>
 
           {audioDataUrl && !isRecording && (
@@ -223,21 +223,21 @@ export const VoiceRecorderModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => playRecordedAudio(audioDataUrl, 1.0)}
-                className="inline-flex items-center gap-1.5 rounded-xl border-b-2 border-teal-700 bg-teal-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-teal-700"
+                className="apple-btn-primary px-3.5 py-1.5 text-[12px]"
               >
                 <Play className="size-3.5 fill-current" /> Play 1.0x
               </button>
               <button
                 type="button"
                 onClick={() => playRecordedAudio(audioDataUrl, 0.75)}
-                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200"
+                className="apple-btn-secondary px-3 py-1.5 text-[12px]"
               >
                 0.75x Slow
               </button>
               <button
                 type="button"
                 onClick={() => setAudioDataUrl(null)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                className="apple-btn-secondary px-2.5 py-1.5 text-[12px]"
               >
                 <RotateCcw className="size-3.5" /> Redo
               </button>
@@ -247,10 +247,10 @@ export const VoiceRecorderModal: React.FC = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 underline-offset-2 hover:text-rose-600 hover:underline dark:text-slate-400"
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
           >
             <Upload className="size-3.5" />
-            Or upload a voice memo (.mp3, .m4a, .wav)
+            Upload audio file (.mp3, .m4a, .wav)
           </button>
           <input
             ref={fileInputRef}
@@ -261,7 +261,7 @@ export const VoiceRecorderModal: React.FC = () => {
           />
 
           {micError && (
-            <p className="rounded-xl bg-rose-50 px-3 py-2 text-center text-xs font-medium text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
+            <p className="rounded-[12px] bg-[#FF3B30]/10 px-3 py-2 text-center text-[12px] text-[#FF3B30]">
               {micError}
             </p>
           )}
@@ -273,23 +273,23 @@ export const VoiceRecorderModal: React.FC = () => {
             type="text"
             value={speakerName}
             onChange={(e) => setSpeakerName(e.target.value)}
-            placeholder="Speaker name (e.g., Mahal, Babe, Bea)"
-            className="w-full rounded-xl border-2 border-amber-200/70 bg-ivory-50 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-rose-400 focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+            placeholder="Speaker name (e.g., Mahal)"
+            className="w-full rounded-[12px] border border-black/[0.09] bg-ivory-50 px-3.5 py-2 text-[13px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
           />
           <textarea
             rows={2}
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
             placeholder="Add a quick tip on pronunciation or when to say this (optional)"
-            className="w-full rounded-xl border-2 border-amber-200/70 bg-ivory-50 px-3 py-2 text-xs text-slate-800 focus:border-rose-400 focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
+            className="w-full rounded-[12px] border border-black/[0.09] bg-ivory-50 px-3.5 py-2 text-[13px] text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none dark:border-white/[0.12] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]"
           />
         </div>
 
-        <div className="mt-4 flex justify-end gap-2">
+        <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={closeQuickVoiceRecorder}
-            className="rounded-2xl border-2 border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            className="apple-btn-secondary px-4 py-2 text-[13px]"
           >
             Cancel
           </button>
@@ -297,9 +297,9 @@ export const VoiceRecorderModal: React.FC = () => {
             type="button"
             disabled={!audioDataUrl || isRecording}
             onClick={handleSave}
-            className="rounded-2xl border-b-4 border-rose-700 bg-rose-500 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-600 disabled:opacity-45"
+            className="apple-btn-primary px-5 py-2 text-[13px]"
           >
-            Save recording
+            Save Recording
           </button>
         </div>
       </div>

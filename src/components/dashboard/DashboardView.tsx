@@ -1,36 +1,20 @@
 import React from 'react';
 import {
-  ArrowRight,
   CheckCircle2,
-  Compass,
+  ChevronRight,
   FlaskConical,
   Gamepad2,
-  Heart,
   Layers,
-  MessageCircleHeart,
+  MessageCircle,
   Mic,
   Play,
   Volume2,
-  Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { MODULES } from '../../data/modules';
 import { getDueCards } from '../../engine/srs';
 import { playRecordedAudio } from '../../engine/audio';
-import { TarsiMascot } from '../shared/TarsiMascot';
 import { todayISO } from '../../engine/storage';
-import { cn } from '../../utils/cn';
-
-const ISLANDS = [
-  { name: 'Manila Bay', tag: 'Unit 1', bg: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800' },
-  { name: 'Makati', tag: 'Unit 2', bg: 'bg-orange-100 text-orange-900 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800' },
-  { name: 'Baguio', tag: 'Unit 3', bg: 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800' },
-  { name: 'Cebu', tag: 'Unit 4', bg: 'bg-teal-100 text-teal-900 border-teal-300 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800' },
-  { name: 'Palawan', tag: 'Unit 5', bg: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800' },
-  { name: 'Intramuros', tag: 'Unit 6', bg: 'bg-yellow-100 text-yellow-900 border-yellow-300 dark:bg-yellow-950/60 dark:text-yellow-200 dark:border-yellow-800' },
-  { name: 'Banaue', tag: 'Unit 7', bg: 'bg-lime-100 text-lime-900 border-lime-300 dark:bg-lime-950/60 dark:text-lime-200 dark:border-lime-800' },
-  { name: 'Siargao', tag: 'Unit 8', bg: 'bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800' },
-];
 
 export const DashboardView: React.FC = () => {
   const { progress, srsCards, voiceRecordings, navigate } = useApp();
@@ -45,86 +29,146 @@ export const DashboardView: React.FC = () => {
 
   const level = Math.floor(progress.xp / 250) + 1;
   const xpIntoLevel = progress.xp % 250;
+  const completedLessons = progress.completedLessonIds.length;
+  const totalLessons = MODULES.reduce((acc, m) => acc + m.lessons.length, 0);
+
+  const todayLabel = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  const practiceApps = [
+    {
+      title: 'Word Match',
+      subtitle: 'Pair Tagalog phrases with English quickly',
+      action: 'Play',
+      icon: Gamepad2,
+      iconBg: 'bg-[#FF9500]',
+      onClick: () => navigate('exams', 'match-mania'),
+    },
+    {
+      title: 'Conversations',
+      subtitle: 'Order food, ride a jeepney, meet family',
+      action: 'Open',
+      icon: MessageCircle,
+      iconBg: 'bg-[#34C759]',
+      onClick: () => navigate('roleplay'),
+    },
+    {
+      title: 'Word Builder',
+      subtitle: 'Explore affixes across 49 Tagalog roots',
+      action: 'Open',
+      icon: FlaskConical,
+      iconBg: 'bg-[#5856D6]',
+      onClick: () => navigate('affix-lab'),
+    },
+    {
+      title: 'Flashcards',
+      subtitle:
+        dueCards.length > 0
+          ? `${dueCards.length} card${dueCards.length === 1 ? '' : 's'} due for review`
+          : 'All caught up · practice anytime',
+      action: 'Review',
+      icon: Layers,
+      iconBg: 'bg-[#0071E3]',
+      onClick: () => navigate('srs'),
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-16">
-      {/* Main Welcome Card */}
-      <section className="rounded-3xl border-2 border-amber-300/80 bg-white p-6 shadow-sm dark:border-amber-900/50 dark:bg-midnight-900">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
-          <div className="flex items-start gap-4">
-            <TarsiMascot mood={fastTrackDoneToday ? 'proud' : 'happy'} size="lg" />
-            <div className="space-y-1.5">
+    <div className="mx-auto max-w-5xl space-y-8 pb-16">
+      {/* Apple App Store Large Title Header */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="text-[12px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+            {todayLabel}
+          </div>
+          <h1 className="mt-0.5 text-[30px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[34px] dark:text-[#F5F5F7]">
+            Today
+          </h1>
+        </div>
+        <div className="text-right text-[12px] text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+          <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            {completedLessons} of {totalLessons}
+          </span>{' '}
+          lessons completed
+        </div>
+      </div>
+
+      {/* Featured Daily Session Card */}
+      <section className="apple-card p-6 sm:p-7">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-xl space-y-2">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase text-[#6E6E73] dark:text-[#98989D]">
+              <span>Daily Session · 15 Min</span>
               {fastTrackDoneToday && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-                  <CheckCircle2 className="size-3.5" /> Done for today
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/15 px-2 py-0.5 text-[11px] font-semibold normal-case text-[#248A3D] dark:text-[#30D158]">
+                  <CheckCircle2 className="size-3" /> Completed
                 </span>
               )}
-              <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-                Kumusta! Up for a quick Tagalog session?
-              </h1>
-              <p className="max-w-xl text-sm text-pretty text-slate-600 dark:text-slate-300">
-                Up next: {Math.min(dueCards.length, 5)} review cards,{' '}
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{nextLesson.title}</span>,
-                and a quick 60-second round.
-              </p>
+            </div>
 
-              <div className="flex max-w-sm items-center gap-2.5 pt-1">
-                <span className="rounded-lg bg-teal-100 px-2 py-0.5 font-mono text-xs font-semibold text-teal-800 dark:bg-teal-950 dark:text-teal-300">
-                  Lv {level}
-                </span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ivory-200 dark:bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-teal-500 transition-all"
-                    style={{ width: `${Math.max(8, Math.round((xpIntoLevel / 250) * 100))}%` }}
-                  />
-                </div>
-                <span className="font-mono text-xs font-medium text-slate-500 tabular-nums dark:text-slate-400">
-                  {xpIntoLevel}/250 XP
-                </span>
+            <h2 className="text-[22px] font-semibold leading-snug text-balance text-[#1D1D1F] sm:text-[26px] dark:text-[#F5F5F7]">
+              Continue learning Tagalog
+            </h2>
+
+            <p className="text-[14px] leading-relaxed text-pretty text-[#6E6E73] dark:text-[#98989D]">
+              Up next: {Math.min(dueCards.length, 5)} review cards,{' '}
+              <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                {nextLesson.title}
+              </span>
+              , and a 60-second sprint.
+            </p>
+
+            <div className="flex max-w-xs items-center gap-3 pt-2">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.12]">
+                <div
+                  className="h-full rounded-full bg-[#0071E3] transition-all dark:bg-[#0A84FF]"
+                  style={{ width: `${Math.max(6, Math.round((xpIntoLevel / 250) * 100))}%` }}
+                />
               </div>
+              <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+                Lv {level} · {xpIntoLevel}/250 XP
+              </span>
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row md:flex-col">
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => navigate('fast-track')}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border-b-4 border-teal-800 bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-transform hover:bg-teal-700 active:translate-y-0.5"
+              className="apple-btn-primary px-6 py-2.5 text-[14px]"
             >
-              <Zap className="size-4 fill-current" />
-              Start 15-Min Practice
-              <ArrowRight className="size-4" />
+              <Play className="size-3.5 fill-current" />
+              Start Session
             </button>
             <button
               type="button"
-              onClick={() => navigate('exams', 'match-mania')}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border-2 border-b-4 border-amber-400 bg-amber-100 px-5 py-2.5 text-xs font-bold text-amber-950 transition-transform hover:bg-amber-200 active:translate-y-0.5 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-200"
+              onClick={() => navigate('learn', nextLesson.id)}
+              className="apple-btn-secondary px-5 py-2.5 text-[14px]"
             >
-              <Gamepad2 className="size-4" />
-              Play Word Match
+              Open Lesson
             </button>
           </div>
         </div>
       </section>
 
-      {/* Girlfriend Voice Corner */}
-      <section className="rounded-3xl border-2 border-rose-200 bg-rose-50/70 p-6 shadow-sm dark:border-rose-900/60 dark:bg-rose-950/25">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      {/* Voice Notes (Apple Voice Memos-style Feature Card) */}
+      <section className="apple-card p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3.5">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border-b-4 border-rose-600 bg-rose-500 text-white shadow-sm">
-              <Mic className="size-6" />
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#FF2D55] text-white shadow-sm">
+              <Mic className="size-5" />
             </div>
-            <div>
-              <div className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-300">
-                <Heart className="size-3.5 fill-current" /> Her Voice Notes
-              </div>
-              <h2 className="mt-0.5 font-display text-xl font-bold text-slate-900 dark:text-slate-50">
+            <div className="min-w-0">
+              <h2 className="text-[16px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {voiceRecordings.length > 0
-                  ? `${voiceRecordings[0].speakerName} recorded ${voiceRecordings.length} phrase${voiceRecordings.length === 1 ? '' : 's'} for you`
-                  : 'Have your girlfriend teach you in her own voice'}
+                  ? `${voiceRecordings[0].speakerName}’s Voice Notes (${voiceRecordings.length})`
+                  : 'Her Voice Notes'}
               </h2>
-              <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-                Record phrases with her notes here, or tap the mic next to any lesson line so you hear her voice instead of the computer voice.
+              <p className="mt-0.5 text-[13px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+                Record phrases with her pronunciation and tips, or tap the mic next to any sentence to replace the computer voice.
               </p>
             </div>
           </div>
@@ -132,25 +176,21 @@ export const DashboardView: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('voice-studio')}
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border-b-4 border-rose-700 bg-rose-500 px-5 py-3 text-xs font-bold text-white shadow-sm transition-transform hover:bg-rose-600 active:translate-y-0.5"
+            className="apple-pill-get shrink-0 px-4 py-1.5 text-[13px]"
           >
-            <Mic className="size-4" />
-            {voiceRecordings.length > 0 ? 'Open Voice Notes' : 'Record a Phrase'}
+            {voiceRecordings.length > 0 ? 'Open' : 'Record'}
           </button>
         </div>
 
         {voiceRecordings.length > 0 && (
-          <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+          <div className="mt-4 divide-y divide-black/[0.06] border-t border-black/[0.06] pt-2 dark:divide-white/[0.08] dark:border-white/[0.08]">
             {voiceRecordings.slice(0, 3).map((rec) => (
-              <div
-                key={rec.id}
-                className="flex items-center justify-between gap-2 rounded-2xl border-2 border-rose-200/80 bg-white px-3.5 py-2.5 shadow-sm dark:border-rose-900/50 dark:bg-midnight-900"
-              >
+              <div key={rec.id} className="flex items-center justify-between gap-3 py-2.5">
                 <div className="min-w-0">
-                  <div className="truncate font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <div className="truncate text-[14px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {rec.tagalog}
                   </div>
-                  <div className="truncate text-xs text-slate-500 dark:text-slate-400">
+                  <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
                     {rec.english}
                   </div>
                 </div>
@@ -158,7 +198,7 @@ export const DashboardView: React.FC = () => {
                   type="button"
                   onClick={() => playRecordedAudio(rec.audioDataUrl, 1.0)}
                   aria-label={`Play ${rec.speakerName}'s voice for ${rec.tagalog}`}
-                  className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 hover:bg-rose-500 hover:text-white dark:bg-rose-950 dark:text-rose-300"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-black/[0.05] text-[#1D1D1F] transition-colors hover:bg-[#FF2D55] hover:text-white dark:bg-white/[0.09] dark:text-[#F5F5F7]"
                 >
                   <Volume2 className="size-4" />
                 </button>
@@ -168,121 +208,74 @@ export const DashboardView: React.FC = () => {
         )}
       </section>
 
-      {/* Practice Modes */}
-      <section>
-        <h2 className="mb-3 font-display text-xl font-bold text-slate-900 dark:text-slate-50">
-          Jump into practice
-        </h2>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Practice Apps (Classic Apple App Store App-Row Grid) */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-[20px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Practice
+          </h2>
           <button
             type="button"
-            onClick={() => navigate('exams', 'match-mania')}
-            className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-amber-300 bg-white p-5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:border-amber-800 dark:bg-midnight-900"
+            onClick={() => navigate('exams')}
+            className="text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
           >
-            <div>
-              <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-                <Gamepad2 className="size-5" />
-              </div>
-              <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-                Word Match
-              </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                Pair Tagalog phrases with English fast. Works with her voice clips too.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400">
-              Play <ArrowRight className="size-3.5" />
-            </span>
+            All Games & Tests
           </button>
+        </div>
 
-          <button
-            type="button"
-            onClick={() => navigate('roleplay')}
-            className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-sky-300 bg-white p-5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:border-sky-800 dark:bg-midnight-900"
-          >
-            <div>
-              <div className="flex size-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-                <MessageCircleHeart className="size-5" />
-              </div>
-              <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-                Roleplay Chats
-              </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                Practice ordering food, riding a jeepney, haggling, and meeting her family.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-sky-700 dark:text-sky-400">
-              6 scenes <ArrowRight className="size-3.5" />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('affix-lab')}
-            className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-emerald-300 bg-white p-5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:border-emerald-800 dark:bg-midnight-900"
-          >
-            <div>
-              <div className="flex size-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                <FlaskConical className="size-5" />
-              </div>
-              <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-                Word Builder
-              </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                Swap affixes onto 49 roots to see how Tagalog verbs change meaning.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-              Explore <ArrowRight className="size-3.5" />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('srs')}
-            className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-violet-300 bg-white p-5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0 dark:border-violet-800 dark:bg-midnight-900"
-          >
-            <div>
-              <div className="flex size-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
-                <Layers className="size-5" />
-              </div>
-              <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-                Flashcards
-              </h3>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-                {dueCards.length > 0
-                  ? `${dueCards.length} card${dueCards.length === 1 ? '' : 's'} due for review.`
-                  : 'All caught up for now. Review anytime.'}
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-violet-700 dark:text-violet-400">
-              Open deck <ArrowRight className="size-3.5" />
-            </span>
-          </button>
+        <div className="apple-card grid divide-y divide-black/[0.06] overflow-hidden sm:grid-cols-2 sm:divide-y-0 dark:divide-white/[0.08]">
+          {practiceApps.map((app, idx) => {
+            const Icon = app.icon;
+            return (
+              <button
+                key={app.title}
+                type="button"
+                onClick={app.onClick}
+                className={`flex items-center justify-between gap-3.5 p-4 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04] ${
+                  idx >= 2 ? 'sm:border-t sm:border-black/[0.06] dark:sm:border-white/[0.08]' : ''
+                } ${
+                  idx % 2 === 1 ? 'sm:border-l sm:border-black/[0.06] dark:sm:border-white/[0.08]' : ''
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] text-white shadow-sm ${app.iconBg}`}
+                  >
+                    <Icon className="size-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-[15px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {app.title}
+                    </div>
+                    <div className="truncate text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                      {app.subtitle}
+                    </div>
+                  </div>
+                </div>
+                <span className="apple-pill-get shrink-0">{app.action}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* 8 Units Roadmap */}
-      <section className="rounded-3xl border-2 border-amber-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Compass className="size-5 text-teal-600 dark:text-teal-400" />
-            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
-              8-Unit Tagalog Path
-            </h2>
-          </div>
+      {/* Curriculum Units (Clean Apple Grouped Inset List) */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-[20px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            Course Units
+          </h2>
           <button
             type="button"
             onClick={() => navigate('learn')}
-            className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 hover:bg-teal-100 dark:bg-teal-950 dark:text-teal-300"
+            className="text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
           >
-            See all lessons →
+            See All
           </button>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="apple-card grid divide-y divide-black/[0.06] overflow-hidden md:grid-cols-2 md:divide-y-0 dark:divide-white/[0.08]">
           {MODULES.map((mod, i) => {
-            const island = ISLANDS[i] ?? ISLANDS[0];
             const doneCount = mod.lessons.filter((l) =>
               progress.completedLessonIds.includes(l.id)
             ).length;
@@ -293,29 +286,29 @@ export const DashboardView: React.FC = () => {
                 key={mod.id}
                 type="button"
                 onClick={() => navigate('learn', mod.lessons[0].id)}
-                className="flex flex-col justify-between rounded-2xl border-2 border-amber-200/60 bg-ivory-50/70 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-teal-400 hover:bg-white dark:border-slate-800 dark:bg-midnight-950/60 dark:hover:border-teal-600"
+                className={`flex items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-black/[0.025] dark:hover:bg-white/[0.04] ${
+                  i >= 2 ? 'md:border-t md:border-black/[0.06] dark:md:border-white/[0.08]' : ''
+                } ${
+                  i % 2 === 1 ? 'md:border-l md:border-black/[0.06] dark:md:border-white/[0.08]' : ''
+                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={cn('rounded-full border px-2.5 py-0.5 text-[11px] font-semibold', island.bg)}>
-                      {island.tag} · {island.name}
-                    </span>
-                    {allDone ? (
-                      <CheckCircle2 className="size-5 text-emerald-500" />
-                    ) : (
-                      <Play className="size-4 text-teal-600 dark:text-teal-400" />
-                    )}
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="w-6 shrink-0 font-mono text-[12px] font-medium text-[#86868B] tabular-nums">
+                    {String(mod.number).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      {mod.title}
+                    </div>
+                    <div className="mt-0.5 text-[12px] text-[#6E6E73] tabular-nums dark:text-[#98989D]">
+                      {doneCount} of {mod.lessons.length} lessons
+                    </div>
                   </div>
-                  <h3 className="mt-2.5 font-display text-sm font-bold text-slate-900 line-clamp-2 dark:text-slate-100">
-                    {mod.title}
-                  </h3>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between text-[11px] font-semibold text-slate-500 tabular-nums dark:text-slate-400">
-                  <span>
-                    {doneCount}/{mod.lessons.length} done
-                  </span>
-                  <span className="text-teal-700 dark:text-teal-400">Open →</span>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {allDone && <CheckCircle2 className="size-4 text-[#34C759]" />}
+                  <ChevronRight className="size-4 text-[#C7C7CC] dark:text-[#48484A]" />
                 </div>
               </button>
             );

@@ -159,21 +159,21 @@ export const SRSReviewView: React.FC = () => {
     <div className="mx-auto max-w-5xl space-y-6 pb-12">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
             Flashcards
           </h1>
-          <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            Type answers from memory right before you forget them. Cards missed 3+ times are flagged as leeches so you can drill them separately. Press <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Enter</kbd> and <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">1–4</kbd>.
+          <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+            Type answers from memory right before you forget them. Cards missed 3+ times are flagged as leeches. Press <kbd className="rounded bg-black/[0.06] px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.1]">Enter</kbd> and <kbd className="rounded bg-black/[0.06] px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.1]">1–4</kbd>.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowAddForm((s) => !s)}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
+          className="apple-btn-primary shrink-0 self-start sm:self-auto"
         >
           <Plus className="size-4" />
-          Add card
+          Add Card
         </button>
       </div>
 
@@ -241,22 +241,22 @@ export const SRSReviewView: React.FC = () => {
         </form>
       )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-ivory-200 pb-3 dark:border-slate-800">
+      {/* Apple Segmented Tabs */}
+      <div className="inline-flex flex-wrap rounded-full bg-black/[0.06] p-1 dark:bg-white/[0.09]">
         {[
-          { id: 'review', label: `Active Review (${dueCards.length} due)` },
+          { id: 'review', label: `Review (${dueCards.length})` },
           { id: 'deck', label: `All Cards (${srsCards.length})` },
-          { id: 'roots', label: `Root Mastery (${rootMastery.length})` },
+          { id: 'roots', label: `Roots (${rootMastery.length})` },
         ].map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id as 'review' | 'deck' | 'roots')}
             className={cn(
-              'rounded-xl px-4 py-2 text-xs font-semibold transition-colors',
+              'rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all',
               tab === t.id
-                ? 'bg-emerald-700 text-white dark:bg-emerald-600'
-                : 'border border-ivory-200 bg-white text-slate-700 hover:bg-ivory-100 dark:border-slate-800 dark:bg-midnight-900 dark:text-slate-300'
+                ? 'bg-white text-[#1D1D1F] shadow-sm dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             )}
           >
             {t.label}
@@ -396,56 +396,56 @@ export const SRSReviewView: React.FC = () => {
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm dark:border-emerald-900/60 dark:bg-midnight-900">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+              <div className="apple-card p-6">
+                <div className="flex items-center gap-2 text-[#0071E3] dark:text-[#409CFF]">
                   <Layers className="size-5" />
-                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+                  <h2 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     Due today ({dueCards.length})
                   </h2>
                 </div>
-                <p className="mt-1.5 text-xs text-pretty text-slate-600 dark:text-slate-300">
+                <p className="mt-1.5 text-[13px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
                   {dueCards.length > 0
                     ? 'Cards scheduled for review right before you forget them.'
                     : 'All caught up for now. You can still do a quick bonus round.'}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {dueCards.length > 0 ? (
                     <button
                       type="button"
                       onClick={() => startQueue(dueCards)}
-                      className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+                      className="apple-btn-primary px-5 py-2.5"
                     >
-                      Start {dueCards.length} Due Reviews
+                      Review {dueCards.length} Due Cards
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() => startQueue(srsCards.slice(0, 10))}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+                      className="apple-btn-primary px-5 py-2.5"
                     >
                       <Sparkles className="size-4" />
-                      Bonus Practice (10 Cards)
+                      Bonus Practice (10)
                     </button>
                   )}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-rose-200/80 bg-white p-6 shadow-sm dark:border-rose-900/50 dark:bg-midnight-900">
-                <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400">
+              <div className="apple-card p-6">
+                <div className="flex items-center gap-2 text-[#FF3B30]">
                   <AlertTriangle className="size-5" />
-                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+                  <h2 className="text-[17px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     Tricky cards / Leeches ({leechCards.length})
                   </h2>
                 </div>
-                <p className="mt-1.5 text-xs text-pretty text-slate-600 dark:text-slate-300">
+                <p className="mt-1.5 text-[13px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
                   Cards missed 3 or more times show up here so you can practice them on their own.
                 </p>
-                <div className="mt-4">
+                <div className="mt-5">
                   <button
                     type="button"
                     disabled={leechCards.length === 0}
                     onClick={() => startQueue(leechCards)}
-                    className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+                    className="apple-btn-secondary px-4 py-2 text-[13px]"
                   >
                     {leechCards.length > 0
                       ? `Practice ${leechCards.length} tricky cards`

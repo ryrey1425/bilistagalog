@@ -154,47 +154,48 @@ export const RoleplayView: React.FC = () => {
     <div className="mx-auto max-w-6xl space-y-5 pb-14">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Roleplay Chats
+          <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
+            Conversations
           </h1>
-          <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
             Practice 6 everyday situations in the Philippines. Pick suggested replies or type your own Tagalog.
           </p>
         </div>
 
-        <div className="inline-flex shrink-0 self-start rounded-xl border border-ivory-300 bg-white p-1 dark:border-slate-700 dark:bg-midnight-900">
+        {/* Apple Segmented Control */}
+        <div className="inline-flex shrink-0 self-start rounded-full bg-black/[0.06] p-1 dark:bg-white/[0.09]">
           <button
             type="button"
             onClick={() => setInputMode('guided')}
             className={cn(
-              'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all',
               inputMode === 'guided'
-                ? 'bg-emerald-700 text-white dark:bg-emerald-600'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                ? 'bg-white text-[#1D1D1F] shadow-sm dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             )}
           >
             <Sparkles className="size-3.5 shrink-0" />
-            Guided Choices
+            Guided
           </button>
           <button
             type="button"
             onClick={() => setInputMode('freetype')}
             className={cn(
-              'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+              'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all',
               inputMode === 'freetype'
-                ? 'bg-emerald-700 text-white dark:bg-emerald-600'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                ? 'bg-white text-[#1D1D1F] shadow-sm dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
+                : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D]'
             )}
           >
             <Keyboard className="size-3.5 shrink-0" />
-            Free-Type Mode
+            Free-Type
           </button>
         </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Scenario Picker */}
-        <div className="space-y-2 lg:col-span-4">
+        {/* Scenario Picker (Apple Messages sidebar list) */}
+        <div className="apple-card divide-y divide-black/[0.06] overflow-hidden self-start lg:col-span-4 dark:divide-white/[0.08]">
           {DIALOGUE_SCENARIOS.map((sc) => {
             const active = sc.id === selectedScenario.id;
             return (
@@ -203,21 +204,33 @@ export const RoleplayView: React.FC = () => {
                 type="button"
                 onClick={() => startScenario(sc)}
                 className={cn(
-                  'w-full rounded-2xl border p-3.5 text-left transition-colors',
+                  'w-full px-4 py-3.5 text-left transition-colors',
                   active
-                    ? 'border-emerald-600 bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/35'
-                    : 'border-ivory-200 bg-white hover:border-ivory-300 dark:border-slate-800 dark:bg-midnight-900'
+                    ? 'bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                    : 'hover:bg-black/[0.025] dark:hover:bg-white/[0.04]'
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  <span className={cn('text-[14px] font-semibold', active ? 'text-white' : 'text-[#1D1D1F] dark:text-[#F5F5F7]')}>
                     {sc.title}
                   </span>
-                  <span className="shrink-0 rounded bg-ivory-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span
+                    className={cn(
+                      'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                      active
+                        ? 'bg-white/20 text-white'
+                        : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#98989D]'
+                    )}
+                  >
                     {sc.difficulty}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                <div
+                  className={cn(
+                    'mt-0.5 flex items-center gap-1 text-[12px]',
+                    active ? 'text-white/80' : 'text-[#6E6E73] dark:text-[#98989D]'
+                  )}
+                >
                   <MapPin className="size-3" />
                   {sc.location}
                 </div>
@@ -226,23 +239,23 @@ export const RoleplayView: React.FC = () => {
           })}
         </div>
 
-        {/* Live Chat Stage */}
+        {/* Live Chat Stage (Apple Messages style) */}
         <div className="lg:col-span-8">
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+          <div className="apple-card flex flex-col overflow-hidden">
             {/* Chat Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ivory-200 bg-ivory-50 px-5 py-3.5 dark:border-slate-800 dark:bg-midnight-950">
-              <div className="flex items-center gap-2.5">
-                <div className="flex size-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#FBFBFD] px-5 py-3.5 dark:border-white/[0.08] dark:bg-[#1C1C1E]">
+              <div className="flex items-center gap-3">
+                <div className="flex size-9 items-center justify-center rounded-full bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#0A84FF]/20 dark:text-[#409CFF]">
                   <MessageSquare className="size-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-slate-900 dark:text-slate-50">
+                  <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {selectedScenario.speakerName}{' '}
-                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                    <span className="font-normal text-[#6E6E73] dark:text-[#98989D]">
                       · {selectedScenario.speakerRole}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">
                     {selectedScenario.location}
                   </div>
                 </div>
@@ -251,7 +264,7 @@ export const RoleplayView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => startScenario(selectedScenario)}
-                className="inline-flex items-center gap-1 rounded-lg border border-ivory-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-ivory-100 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+                className="apple-btn-secondary px-3 py-1.5 text-[12px]"
               >
                 <RotateCcw className="size-3.5" />
                 Restart
@@ -259,8 +272,8 @@ export const RoleplayView: React.FC = () => {
             </div>
 
             {/* Cultural Tip Strip */}
-            <div className="flex items-start gap-2 border-b border-amber-200/70 bg-amber-50/60 px-5 py-2.5 text-xs text-amber-950 dark:border-amber-900/40 dark:bg-amber-950/25 dark:text-amber-200">
-              <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="flex items-start gap-2 border-b border-black/[0.06] bg-ivory-50/70 px-5 py-2.5 text-[12px] text-[#6E6E73] dark:border-white/[0.08] dark:bg-[#161618] dark:text-[#98989D]">
+              <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-[#0071E3] dark:text-[#409CFF]" />
               <p className="text-pretty">{selectedScenario.culturalTip}</p>
             </div>
 
@@ -271,7 +284,7 @@ export const RoleplayView: React.FC = () => {
                   return (
                     <div
                       key={msg.id}
-                      className="mx-auto max-w-lg rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 text-center text-xs font-medium text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200"
+                      className="mx-auto max-w-lg rounded-full bg-black/[0.045] px-4 py-1.5 text-center text-[12px] text-[#6E6E73] dark:bg-white/[0.07] dark:text-[#98989D]"
                     >
                       {msg.tl}
                     </div>
@@ -286,30 +299,30 @@ export const RoleplayView: React.FC = () => {
                   >
                     <div
                       className={cn(
-                        'max-w-[88%] rounded-2xl px-4 py-3 text-sm shadow-sm',
+                        'max-w-[85%] rounded-[20px] px-4 py-2.5 text-[14px]',
                         isUser
-                          ? 'bg-emerald-700 text-white dark:bg-emerald-600'
-                          : 'border border-ivory-200 bg-ivory-50 text-slate-900 dark:border-slate-800 dark:bg-midnight-950 dark:text-slate-100'
+                          ? 'rounded-br-[6px] bg-[#0071E3] text-white dark:bg-[#0A84FF]'
+                          : 'rounded-bl-[6px] bg-[#E9E9EB] text-[#1D1D1F] dark:bg-[#2C2C2E] dark:text-[#F5F5F7]'
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="font-semibold">
+                        <div className="font-medium">
                           {isUser ? (
                             msg.tlStressed && settings.diacriticMode === 'learner' ? msg.tlStressed : msg.tl
                           ) : (
                             <InteractiveTagalogText plain={msg.tl} stressed={msg.tlStressed} />
                           )}
                         </div>
-                        <div className="flex shrink-0 items-center gap-1">
+                        <div className="flex shrink-0 items-center gap-0.5">
                           <button
                             type="button"
                             onClick={() => speak(msg.tl)}
                             aria-label="Play message audio"
                             className={cn(
-                              'rounded p-1',
+                              'rounded-full p-1 transition-colors',
                               isUser
-                                ? 'text-emerald-100 hover:bg-emerald-800'
-                                : 'text-slate-400 hover:bg-ivory-200 hover:text-emerald-700 dark:hover:bg-slate-800'
+                                ? 'text-white/80 hover:bg-white/15'
+                                : 'text-[#6E6E73] hover:bg-black/[0.07] dark:text-[#98989D] dark:hover:bg-white/[0.1]'
                             )}
                           >
                             <Volume2 className="size-3.5" />
@@ -326,7 +339,7 @@ export const RoleplayView: React.FC = () => {
                                 )
                               }
                               aria-label="Save phrase to notes"
-                              className="rounded p-1 text-slate-400 hover:bg-ivory-200 hover:text-slate-700 dark:hover:bg-slate-800"
+                              className="rounded-full p-1 text-[#6E6E73] hover:bg-black/[0.07] dark:text-[#98989D] dark:hover:bg-white/[0.1]"
                             >
                               <StickyNote className="size-3.5" />
                             </button>
@@ -336,16 +349,16 @@ export const RoleplayView: React.FC = () => {
                       {msg.en && (
                         <div
                           className={cn(
-                            'mt-1 text-xs',
-                            isUser ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'
+                            'mt-1 text-[12px]',
+                            isUser ? 'text-white/80' : 'text-[#6E6E73] dark:text-[#98989D]'
                           )}
                         >
                           {msg.en}
                         </div>
                       )}
                       {msg.note && (
-                        <div className="mt-1.5 border-t border-ivory-200 pt-1.5 text-[11px] text-amber-800 dark:border-slate-800 dark:text-amber-300">
-                          Note: {msg.note}
+                        <div className="mt-1.5 border-t border-black/[0.08] pt-1.5 text-[11px] text-[#6E6E73] dark:border-white/[0.1] dark:text-[#98989D]">
+                          {msg.note}
                         </div>
                       )}
                     </div>
@@ -355,16 +368,16 @@ export const RoleplayView: React.FC = () => {
             </div>
 
             {/* Reply Area */}
-            <div className="border-t border-ivory-200 bg-ivory-50/70 p-4 dark:border-slate-800 dark:bg-midnight-950/70">
+            <div className="border-t border-black/[0.06] bg-[#FBFBFD] p-4 dark:border-white/[0.08] dark:bg-[#161618]">
               {currentNode.isEnding ? (
-                <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-4 sm:flex-row dark:border-emerald-800 dark:bg-emerald-950/35">
+                <div className="flex flex-col items-center justify-between gap-3 rounded-[16px] bg-white p-4 sm:flex-row dark:bg-[#1C1C1E]">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#34C759]" />
                     <div>
-                      <div className="text-sm font-bold text-emerald-950 dark:text-emerald-200">
-                        Scenario Complete! (+35 XP)
+                      <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        Conversation complete · +35 XP
                       </div>
-                      <p className="text-xs text-emerald-900/90 dark:text-emerald-300">
+                      <p className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">
                         {currentNode.endingSummary}
                       </p>
                     </div>
@@ -372,30 +385,30 @@ export const RoleplayView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => startScenario(selectedScenario)}
-                    className="shrink-0 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+                    className="apple-btn-primary shrink-0 px-4 py-2 text-[12px]"
                   >
-                    Replay in {inputMode === 'guided' ? 'Free-Type' : 'Guided'}
+                    Replay
                   </button>
                 </div>
               ) : inputMode === 'guided' ? (
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    Choose your Tagalog reply (or switch to Free-Type Mode above):
+                  <div className="text-[12px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+                    Choose a reply
                   </div>
                   {currentNode.choices.map((ch) => (
                     <button
                       key={ch.id}
                       type="button"
                       onClick={() => handleChoice(ch)}
-                      className="w-full rounded-xl border border-ivory-300 bg-white p-3 text-left transition-colors hover:border-emerald-500 hover:bg-emerald-50/40 dark:border-slate-700 dark:bg-midnight-900 dark:hover:border-emerald-500"
+                      className="w-full rounded-[14px] border border-black/[0.07] bg-white p-3.5 text-left transition-all hover:border-[#0071E3] dark:border-white/[0.09] dark:bg-[#1C1C1E] dark:hover:border-[#0A84FF]"
                     >
-                      <div className="text-sm font-bold text-slate-900 dark:text-slate-50">
+                      <div className="text-[14px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                         {settings.diacriticMode === 'learner' ? ch.textTLStressed : ch.textTL}
                       </div>
-                      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#6E6E73] dark:text-[#98989D]">
                         <span>{ch.textEN}</span>
                         {ch.registerNote && (
-                          <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                          <span className="font-mono text-[11px] text-[#0071E3] dark:text-[#409CFF]">
                             {ch.registerNote}
                           </span>
                         )}
@@ -405,22 +418,20 @@ export const RoleplayView: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleFreeTypeSubmit} className="space-y-2">
-                  <div className="text-xs text-slate-600 dark:text-slate-300">
-                    <strong>Goal:</strong> {currentNode.freeTypePromptHint}
+                  <div className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+                    <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Goal:</span>{' '}
+                    {currentNode.freeTypePromptHint}
                   </div>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={freeText}
                       onChange={(e) => setFreeText(e.target.value)}
-                      placeholder="Type your own Tagalog reply and press Enter..."
-                      className="flex-1 rounded-xl border border-ivory-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-100"
+                      placeholder="Message in Tagalog..."
+                      className="flex-1 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-[14px] text-[#1D1D1F] focus:border-[#0071E3] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 dark:border-white/[0.14] dark:bg-[#1C1C1E] dark:text-[#F5F5F7]"
                       autoComplete="off"
                     />
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800"
-                    >
+                    <button type="submit" className="apple-btn-primary px-4 py-2 text-[13px]">
                       <Send className="size-3.5" />
                       Send
                     </button>

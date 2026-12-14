@@ -122,51 +122,52 @@ export const LessonView: React.FC<LessonViewProps> = ({ lessonId }) => {
         <button
           type="button"
           onClick={() => navigate('learn')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
         >
           <ArrowLeft className="size-3.5" />
-          Module {mod.number}: {mod.title}
+          Unit {mod.number}: {mod.title}
         </button>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setNotesDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-ivory-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+            className="apple-btn-secondary px-3.5 py-1.5 text-[12px]"
           >
-            <BookMarked className="size-3.5 text-emerald-700 dark:text-emerald-400" />
-            Open Notes Scratchpad
+            <BookMarked className="size-3.5" />
+            Notes
           </button>
           <button
             type="button"
             onClick={() => setMode('drill')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            className="apple-btn-primary px-4 py-1.5 text-[12px]"
           >
             <Keyboard className="size-3.5" />
-            Start {lesson.drills.length} Typing Drills
+            Practice ({lesson.drills.length})
           </button>
         </div>
       </div>
 
       {/* Lesson Header */}
-      <header className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <header className="apple-card p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-emerald-100 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-            Module {mod.number}
+          <span className="font-mono text-[11px] font-semibold uppercase text-[#86868B]">
+            Unit {String(mod.number).padStart(2, '0')}
           </span>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            ~{lesson.estimatedMinutes} min · {lesson.drills.length} interactive drills
+          <span className="text-[#D1D1D6]">·</span>
+          <span className="text-[12px] text-[#6E6E73] dark:text-[#98989D]">
+            {lesson.estimatedMinutes} min · {lesson.drills.length} drills
           </span>
           {isCompleted && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#34C759]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#248A3D] dark:text-[#30D158]">
               <CheckCircle2 className="size-3.5" /> Completed
             </span>
           )}
         </div>
-        <h1 className="mt-2 font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+        <h1 className="mt-2 text-[26px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[30px] dark:text-[#F5F5F7]">
           {lesson.title}
         </h1>
-        <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
           {lesson.subtitle}
         </p>
 

@@ -62,7 +62,7 @@ const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-dvh bg-ivory-50 text-slate-800 dark:bg-midnight-950 dark:text-slate-100">
+    <div className="flex min-h-dvh bg-ivory-50 text-[#1D1D1F] dark:bg-midnight-950 dark:text-[#F5F5F7]">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -70,7 +70,7 @@ const AppShell: React.FC = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
-        <main className="flex-1 px-4 py-6 lg:px-8">{renderMainView()}</main>
+        <main className="flex-1 px-5 py-7 lg:px-10 lg:py-9">{renderMainView()}</main>
       </div>
 
       {/* Global Overlays */}
@@ -80,12 +80,12 @@ const AppShell: React.FC = () => {
       <NotesDrawer />
       <VoiceRecorderModal />
 
-      {/* Friendly Toast */}
+      {/* Apple-style minimal toast */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 rounded-2xl border-2 border-teal-400 bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-xl dark:bg-teal-950 dark:text-teal-100"
+          className="fixed bottom-6 right-6 z-50 rounded-full border border-white/10 bg-[#1D1D1F]/95 px-4 py-2.5 text-[13px] font-medium text-white shadow-lg backdrop-blur-md dark:bg-[#2C2C2E]/95"
         >
           {toastMessage}
         </div>

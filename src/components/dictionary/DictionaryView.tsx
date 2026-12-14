@@ -157,7 +157,7 @@ export const DictionaryView: React.FC = () => {
   const renderEntryCard = (entry: DictionaryEntry) => (
     <article
       key={entry.id}
-      className="rounded-2xl border border-ivory-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-midnight-900"
+      className="apple-card p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -229,9 +229,9 @@ export const DictionaryView: React.FC = () => {
           <button
             type="button"
             onClick={() => handleSaveEntryToSRS(entry)}
-            className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+            className="apple-pill-get inline-flex items-center gap-1 px-2.5 py-1 text-[11px]"
           >
-            <Plus className="size-3.5" />
+            <Plus className="size-3" />
             SRS
           </button>
           <button
@@ -326,11 +326,11 @@ export const DictionaryView: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+          <h1 className="text-[28px] font-bold leading-tight text-balance text-[#1D1D1F] sm:text-[32px] dark:text-[#F5F5F7]">
             Dictionary
           </h1>
-          <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            <strong className="tabular-nums">{totalCount}</strong> offline entries. Search in English, by root word, or type any conjugated verb to find its root.
+          <p className="mt-1 text-[14px] text-pretty text-[#6E6E73] dark:text-[#98989D]">
+            <strong className="font-semibold text-[#1D1D1F] tabular-nums dark:text-[#F5F5F7]">{totalCount}</strong> offline entries. Search in English, by root word, or type any conjugated verb to find its root.
           </p>
         </div>
         <button
@@ -339,10 +339,10 @@ export const DictionaryView: React.FC = () => {
             setCapWord(query.trim());
             setShowCaptureForm((s) => !s);
           }}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
+          className="apple-btn-primary shrink-0 self-start sm:self-auto"
         >
           <Plus className="size-4" />
-          Add a word
+          Add Word
         </button>
       </div>
 
@@ -425,7 +425,7 @@ export const DictionaryView: React.FC = () => {
       )}
 
       {/* Search Bar + Quick Inflected Verb Chips */}
-      <div className="rounded-2xl border border-ivory-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <div className="apple-card p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
@@ -516,7 +516,7 @@ export const DictionaryView: React.FC = () => {
       )}
 
       {/* One-Click External Multi-Dictionary Launcher */}
-      <section className="rounded-2xl border border-ivory-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
+      <section className="apple-card p-4">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-600 dark:text-slate-400">
             <Globe className="size-4 text-sky-600 dark:text-sky-400" />
