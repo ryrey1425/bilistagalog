@@ -154,11 +154,11 @@ export const RoleplayView: React.FC = () => {
     <div className="mx-auto max-w-6xl space-y-5 pb-14">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Interactive Filipino Roleplay Immersion
+          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+            Roleplay Chats
           </h1>
           <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            Practice 6 authentic Philippine situations in Guided Choice Mode or Free-Type Mode—every message supports native audio and click-to-inspect words.
+            Practice 6 everyday situations in the Philippines. Pick suggested replies or type your own Tagalog.
           </p>
         </div>
 

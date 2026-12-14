@@ -83,7 +83,7 @@ export const NotesDrawer: React.FC = () => {
           <div className="flex items-center gap-2">
             <BookMarked className="size-4 text-emerald-700 dark:text-emerald-400" />
             <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-              Study Notes Scratchpad
+              Quick notes
             </h2>
             <span className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-400">
               Alt+N
@@ -98,7 +98,7 @@ export const NotesDrawer: React.FC = () => {
               }}
               className="rounded-lg px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
             >
-              Open Full Notebook
+              Open all notes
             </button>
             <button
               type="button"

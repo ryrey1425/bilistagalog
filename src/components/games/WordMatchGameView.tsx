@@ -12,11 +12,10 @@ interface MatchPair {
   en: string;
 }
 
-const DECKS: { id: string; label: string; emoji: string; pairs: MatchPair[] }[] = [
+const DECKS: { id: string; label: string; pairs: MatchPair[] }[] = [
   {
     id: 'survival',
-    label: 'Day-1 Survival',
-    emoji: '☀️',
+    label: 'Basics',
     pairs: [
       { id: 's1', tl: 'Maraming salamat po', tlStressed: 'Maráming salámat pô', en: 'Thank you very much' },
       { id: 's2', tl: 'Walang anuman', tlStressed: 'Waláng anumán', en: 'You\'re welcome' },
@@ -28,8 +27,7 @@ const DECKS: { id: string; label: string; emoji: string; pairs: MatchPair[] }[] 
   },
   {
     id: 'food',
-    label: 'Food & Dates',
-    emoji: '🍜',
+    label: 'Food',
     pairs: [
       { id: 'f1', tl: 'Gutom ka na ba?', tlStressed: 'Gutóm ka na ba?', en: 'Are you hungry yet?' },
       { id: 'f2', tl: 'Ang sarap nito!', tlStressed: 'Ang saráp nitó!', en: 'This is so delicious!' },
@@ -41,8 +39,7 @@ const DECKS: { id: string; label: string; emoji: string; pairs: MatchPair[] }[] 
   },
   {
     id: 'idioms',
-    label: 'Fun Pinoy Slang',
-    emoji: '🔥',
+    label: 'Everyday Slang',
     pairs: [
       { id: 'i1', tl: 'Bahala na!', tlStressed: 'Bahálà na!', en: 'Come what may!' },
       { id: 'i2', tl: 'Kilig', tlStressed: 'Kilíg', en: 'Romantic butterflies' },
@@ -54,8 +51,7 @@ const DECKS: { id: string; label: string; emoji: string; pairs: MatchPair[] }[] 
   },
   {
     id: 'verbs',
-    label: 'Verb Aspects',
-    emoji: '⚡',
+    label: 'Verbs',
     pairs: [
       { id: 'v1', tl: 'kumakain', tlStressed: 'kumakáin', en: 'eating (actor)' },
       { id: 'v2', tl: 'kakain', tlStressed: 'kakáin', en: 'will eat (actor)' },
@@ -79,8 +75,7 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
       return [
         {
           id: 'mahal-voice',
-          label: `${voiceRecordings[0].speakerName}'s Voice Pack`,
-          emoji: '💖',
+          label: `${voiceRecordings[0].speakerName}'s Voice`,
           pairs: voiceRecordings.slice(0, 6).map((v) => ({
             id: v.id,
             tl: v.tagalog,
@@ -203,10 +198,10 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-              🎯 Tap-to-Match Mania
+              Word Match
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tap a Tagalog tile to hear it spoken, then tap its English twin!
+              Tap a Tagalog phrase to hear it, then tap its English match.
             </p>
           </div>
           <button
@@ -231,7 +226,7 @@ export const WordMatchGameView: React.FC<WordMatchGameViewProps> = ({ onBack }) 
                   : 'border-amber-200/70 bg-ivory-50 text-slate-700 hover:border-teal-400 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-200'
               )}
             >
-              {d.emoji} {d.label}
+              {d.label}
             </button>
           ))}
         </div>

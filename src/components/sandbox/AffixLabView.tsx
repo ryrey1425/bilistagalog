@@ -83,13 +83,13 @@ export const AffixLabView: React.FC = () => {
       <div>
         <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
           <FlaskConical className="size-3.5" />
-          Interactive Morphology Engine · {AFFIX_LAB_ROOTS.length} High-Frequency Roots
+          {AFFIX_LAB_ROOTS.length} Common Roots
         </div>
-        <h1 className="mt-2 font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-          Tagalog Affix Lab Sandbox
+        <h1 className="mt-2 font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+          Word Builder
         </h1>
         <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-          Pick any root word and toggle affixes (-um-, mag-, ma-, -in, i-, -an, ka-...-an) to watch how Tagalog builds entire word families through prefixes, infixes, suffixes, and CV reduplication.
+          Pick a root word and toggle affixes (-um-, mag-, ma-, -in, i-, -an) to see how one Tagalog root turns into different verbs and tenses.
         </p>
       </div>
 

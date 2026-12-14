@@ -13,14 +13,14 @@ import { TarsiMascot } from '../shared/TarsiMascot';
 import { cn } from '../../utils/cn';
 
 const ISLAND_THEMES = [
-  { name: 'Island 1 · Manila Bay', emoji: '🌅', ring: 'border-amber-300 bg-amber-50/60 dark:border-amber-800 dark:bg-amber-950/25', pill: 'bg-amber-500 border-amber-700' },
-  { name: 'Island 2 · Makati Cafe', emoji: '☕', ring: 'border-orange-300 bg-orange-50/60 dark:border-orange-800 dark:bg-orange-950/25', pill: 'bg-orange-500 border-orange-700' },
-  { name: 'Island 3 · Baguio Pines', emoji: '🌲', ring: 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800 dark:bg-emerald-950/25', pill: 'bg-emerald-500 border-emerald-700' },
-  { name: 'Island 4 · Cebu Coast', emoji: '🏝️', ring: 'border-teal-300 bg-teal-50/60 dark:border-teal-800 dark:bg-teal-950/25', pill: 'bg-teal-500 border-teal-700' },
-  { name: 'Island 5 · Palawan Lagoon', emoji: '🛶', ring: 'border-sky-300 bg-sky-50/60 dark:border-sky-800 dark:bg-sky-950/25', pill: 'bg-sky-500 border-sky-700' },
-  { name: 'Island 6 · Intramuros', emoji: '🏛️', ring: 'border-yellow-300 bg-yellow-50/60 dark:border-yellow-800 dark:bg-yellow-950/25', pill: 'bg-yellow-500 border-yellow-700' },
-  { name: 'Island 7 · Banaue Terraces', emoji: '⛰️', ring: 'border-lime-300 bg-lime-50/60 dark:border-lime-800 dark:bg-lime-950/25', pill: 'bg-lime-600 border-lime-800' },
-  { name: 'Island 8 · Siargao Sunset', emoji: '🏄', ring: 'border-rose-300 bg-rose-50/60 dark:border-rose-800 dark:bg-rose-950/25', pill: 'bg-rose-500 border-rose-700' },
+  { name: 'Unit 1 · Manila Bay', ring: 'border-amber-300 bg-amber-50/60 dark:border-amber-800 dark:bg-amber-950/25', pill: 'bg-amber-500 border-amber-700' },
+  { name: 'Unit 2 · Makati', ring: 'border-orange-300 bg-orange-50/60 dark:border-orange-800 dark:bg-orange-950/25', pill: 'bg-orange-500 border-orange-700' },
+  { name: 'Unit 3 · Baguio', ring: 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800 dark:bg-emerald-950/25', pill: 'bg-emerald-600 border-emerald-800' },
+  { name: 'Unit 4 · Cebu', ring: 'border-teal-300 bg-teal-50/60 dark:border-teal-800 dark:bg-teal-950/25', pill: 'bg-teal-600 border-teal-800' },
+  { name: 'Unit 5 · Palawan', ring: 'border-sky-300 bg-sky-50/60 dark:border-sky-800 dark:bg-sky-950/25', pill: 'bg-sky-600 border-sky-800' },
+  { name: 'Unit 6 · Intramuros', ring: 'border-yellow-300 bg-yellow-50/60 dark:border-yellow-800 dark:bg-yellow-950/25', pill: 'bg-yellow-600 border-yellow-800' },
+  { name: 'Unit 7 · Banaue', ring: 'border-lime-300 bg-lime-50/60 dark:border-lime-800 dark:bg-lime-950/25', pill: 'bg-lime-600 border-lime-800' },
+  { name: 'Unit 8 · Siargao', ring: 'border-rose-300 bg-rose-50/60 dark:border-rose-800 dark:bg-rose-950/25', pill: 'bg-rose-500 border-rose-700' },
 ];
 
 export const CurriculumView: React.FC = () => {
@@ -38,10 +38,10 @@ export const CurriculumView: React.FC = () => {
           <TarsiMascot mood="happy" size="md" />
           <div>
             <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-              🏝️ Tagalog Island Adventure Path
+              Lessons
             </h1>
-            <p className="mt-0.5 text-sm font-medium text-pretty text-slate-600 dark:text-slate-300">
-              Every island is unlocked! Hop step-by-step from survival greetings to natural street Tagalog, complete with deep &ldquo;why it works&rdquo; notes &amp; interactive typing play.
+            <p className="mt-0.5 text-sm text-pretty text-slate-600 dark:text-slate-300">
+              All 8 units are open. Go in order or skip straight to whatever you want to practice today.
             </p>
           </div>
         </div>
@@ -79,11 +79,11 @@ export const CurriculumView: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={cn(
-                        'inline-flex items-center gap-1 rounded-full border-b-2 px-3 py-0.5 text-xs font-extrabold text-white shadow-sm',
+                        'inline-flex items-center gap-1 rounded-full border-b-2 px-3 py-0.5 text-xs font-semibold text-white shadow-sm',
                         theme.pill
                       )}
                     >
-                      {theme.emoji} {theme.name}
+                      {theme.name}
                     </span>
                     <span className="rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-bold text-slate-700 tabular-nums dark:bg-midnight-900 dark:text-slate-300">
                       {doneCount}/{mod.lessons.length} completed
@@ -159,8 +159,8 @@ export const CurriculumView: React.FC = () => {
                 >
                   <ClipboardCheck className="size-3.5 text-amber-600" />
                   {latestExam
-                    ? `Island Quiz Best: ${latestExam.scorePercent}%`
-                    : `Take Island ${mod.number} Quiz`}
+                    ? `Unit Quiz Best: ${latestExam.scorePercent}%`
+                    : `Unit ${mod.number} Quiz`}
                 </button>
               </div>
             </section>

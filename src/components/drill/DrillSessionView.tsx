@@ -192,7 +192,7 @@ export const DrillSessionView: React.FC<DrillSessionViewProps> = ({
       <div className="rounded-3xl border-2 border-teal-200 bg-white p-8 text-center shadow-sm dark:border-teal-900/60 dark:bg-midnight-900">
         <TarsiMascot mood="proud" size="lg" className="mx-auto" />
         <h2 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-          Ang galing! Session Complete! 🎉
+          Nice work! Session done.
         </h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{title}</p>
 

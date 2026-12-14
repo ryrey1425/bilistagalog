@@ -97,14 +97,13 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
     <div className="mx-auto max-w-6xl space-y-6 pb-14">
       <div>
         <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-          🎮 Mini-Games &amp; Mastery Quizzes
+          Games &amp; Quizzes
         </h1>
-        <p className="mt-1 text-sm font-medium text-pretty text-slate-600 dark:text-slate-300">
-          Play fun Tagalog tile-matching and 60-second combo sprints—or test your level with full diagnostic exams and 1-click flashcard remediation.
+        <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
+          Play quick word matching and timed sprints, or take a quiz to see which parts of Tagalog need more practice.
         </p>
       </div>
 
-      {/* Fun Arcade & Mini-Games Row FIRST! */}
       <section className="grid gap-4 md:grid-cols-3">
         <button
           type="button"
@@ -112,18 +111,18 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
           className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-rose-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-rose-800 dark:bg-midnight-900"
         >
           <div>
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
-              <Gamepad2 className="size-6" />
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">
+              <Gamepad2 className="size-5" />
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              Tap-to-Match Mania
+              Word Match
             </h3>
-            <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-              Match Tagalog &amp; English tiles with instant audio &amp; Mahal&apos;s Voice pack support!
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Match Tagalog phrases with English. Includes your girlfriend&apos;s voice notes once she adds 3+ clips.
             </p>
           </div>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-600 dark:text-rose-300">
-            Play Match Game →
+          <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-300">
+            Play →
           </span>
         </button>
 
@@ -133,18 +132,18 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
           className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-amber-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-amber-800 dark:bg-midnight-900"
         >
           <div>
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-              <Zap className="size-6" />
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+              <Zap className="size-5" />
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              60-Second Speed Blitz
+              60-Second Sprint
             </h3>
-            <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-              Fast phrase sprint with up to 4x combo multipliers &amp; WPM records.
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Type everyday phrases as fast as you can and beat your WPM record.
             </p>
           </div>
-          <div className="mt-3 font-mono text-[11px] font-bold text-amber-700 tabular-nums dark:text-amber-300">
-            PB: {progress.speedBlitzBest.score} pts · {progress.speedBlitzBest.wpm} WPM
+          <div className="mt-3 font-mono text-[11px] font-semibold text-amber-700 tabular-nums dark:text-amber-300">
+            Best: {progress.speedBlitzBest.score} pts · {progress.speedBlitzBest.wpm} WPM
           </div>
         </button>
 
@@ -154,18 +153,18 @@ export const ExamHubView: React.FC<ExamHubViewProps> = ({ initialExamId }) => {
           className="flex flex-col justify-between rounded-3xl border-2 border-b-4 border-teal-300 bg-white p-5 text-left shadow-sm transition-transform hover:-translate-y-0.5 dark:border-teal-800 dark:bg-midnight-900"
         >
           <div>
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
-              <Flame className="size-6" />
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+              <Flame className="size-5" />
             </div>
             <h3 className="mt-3 font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              Verb Gauntlet
+              Verb Challenge
             </h3>
-            <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-              Rapid-fire 4-aspect conjugation challenge across all verb affixes.
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+              Timed verb conjugation drill covering -um-, mag-, ma-, -in, i-, and -an.
             </p>
           </div>
-          <div className="mt-3 font-mono text-[11px] font-bold text-teal-700 tabular-nums dark:text-teal-300">
-            PB: {progress.gauntletBest.score} pts · {progress.gauntletBest.wpm} WPM
+          <div className="mt-3 font-mono text-[11px] font-semibold text-teal-700 tabular-nums dark:text-teal-300">
+            Best: {progress.gauntletBest.score} pts · {progress.gauntletBest.wpm} WPM
           </div>
         </button>
       </section>

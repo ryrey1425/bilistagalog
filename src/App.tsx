@@ -87,7 +87,7 @@ const AppShell: React.FC = () => {
           aria-live="polite"
           className="fixed bottom-5 right-5 z-50 rounded-2xl border-2 border-teal-400 bg-slate-900 px-4 py-3 text-xs font-bold text-white shadow-xl dark:bg-teal-950 dark:text-teal-100"
         >
-          ✨ {toastMessage}
+          {toastMessage}
         </div>
       )}
     </div>

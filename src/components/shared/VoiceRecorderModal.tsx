@@ -161,10 +161,10 @@ export const VoiceRecorderModal: React.FC = () => {
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-                Record Real Voice!
+                Record voice
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Replaces robotic TTS with her real voice across the whole app
+                Plays this recording instead of computer audio everywhere this phrase appears
               </p>
             </div>
           </div>
@@ -212,10 +212,10 @@ export const VoiceRecorderModal: React.FC = () => {
 
           <div className="text-xs font-bold text-slate-700 tabular-nums dark:text-slate-300">
             {isRecording
-              ? `Recording... 0:${String(elapsedSec).padStart(2, '0')} — Tap to Stop`
+              ? `Recording... 0:${String(elapsedSec).padStart(2, '0')} (tap to stop)`
               : audioDataUrl
-                ? `Voice ready! (0:${String(elapsedSec).padStart(2, '0')})`
-                : 'Tap the mic and read the Tagalog phrase naturally'}
+                ? `Recorded (0:${String(elapsedSec).padStart(2, '0')})`
+                : 'Tap the mic and read the phrase out loud'}
           </div>
 
           {audioDataUrl && !isRecording && (
@@ -280,7 +280,7 @@ export const VoiceRecorderModal: React.FC = () => {
             rows={2}
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
-            placeholder="Her quick tip / explanation (optional — e.g., say this with a warm tone!)"
+            placeholder="Add a quick tip on pronunciation or when to say this (optional)"
             className="w-full rounded-xl border-2 border-amber-200/70 bg-ivory-50 px-3 py-2 text-xs text-slate-800 focus:border-rose-400 focus:outline-none dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-100"
           />
         </div>
@@ -299,7 +299,7 @@ export const VoiceRecorderModal: React.FC = () => {
             onClick={handleSave}
             className="rounded-2xl border-b-4 border-rose-700 bg-rose-500 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-600 disabled:opacity-45"
           >
-            Save Her Voice ♥
+            Save recording
           </button>
         </div>
       </div>

@@ -3,7 +3,7 @@ import type { Module } from '../../types';
 export const MODULE_5: Module = {
   id: 'm5',
   number: 5,
-  title: 'Enclitic Power Particles & Syllable Ordering',
+  title: 'Enclitic Particles & Word Order',
   tagline: 'Sound effortlessly Filipino by mastering the 10 tiny words that carry tone and emotion',
   description:
     'Enclitics (na, pa, ba, po, lang, naman, pala, daw/raw, din/rin, muna) are the soul of conversational Tagalog. They pack huge emotional meaning into one or two syllables—and obey a super predictable syllable-length ordering rule!',

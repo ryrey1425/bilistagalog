@@ -71,11 +71,11 @@ export const FastTrackView: React.FC = () => {
       <div className="rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
-              <Zap className="size-3.5" /> Today&apos;s 15-Minute Fast-Track
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
+              <Zap className="size-3.5" /> Daily 15-Minute Session
             </span>
-            <h1 className="mt-1 font-display text-2xl font-semibold text-slate-900 dark:text-slate-50">
-              Chained High-Velocity Session
+            <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
+              Quick Warmup, Lesson &amp; Sprint
             </h1>
           </div>
           <button

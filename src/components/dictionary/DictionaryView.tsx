@@ -221,7 +221,7 @@ export const DictionaryView: React.FC = () => {
               })
             }
             aria-label={`Record girlfriend's voice for ${entry.word}`}
-            title="Let your girlfriend record her real voice for this word!"
+            title="Record her voice for this word"
             className="rounded-xl p-1.5 text-rose-500 hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/60"
           >
             <Mic className="size-4" />
@@ -326,11 +326,11 @@ export const DictionaryView: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Universal Tagalog Dictionary & Root Explorer
+          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+            Dictionary
           </h1>
           <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            <strong className="tabular-nums">{totalCount}</strong> curated offline entries with automatic inflected-verb affix stripping, Root Word Family Trees, Wiktionary live enrichment, and 5 external dictionaries.
+            <strong className="tabular-nums">{totalCount}</strong> offline entries. Search in English, by root word, or type any conjugated verb to find its root.
           </p>
         </div>
         <button
@@ -342,7 +342,7 @@ export const DictionaryView: React.FC = () => {
           className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
         >
           <Plus className="size-4" />
-          Capture Custom Word → SRS
+          Add a word
         </button>
       </div>
 
@@ -353,7 +353,7 @@ export const DictionaryView: React.FC = () => {
           className="grid gap-3 rounded-2xl border border-emerald-300 bg-white p-5 shadow-sm sm:grid-cols-2 dark:border-emerald-800 dark:bg-midnight-900"
         >
           <div className="sm:col-span-2 text-sm font-bold text-slate-900 dark:text-slate-100">
-            Save a Discovered Word Directly to Personal Dictionary & SRS Deck
+            Add a custom word to your dictionary and flashcards
           </div>
           <input
             required
@@ -477,7 +477,7 @@ export const DictionaryView: React.FC = () => {
             <div className="flex items-center gap-2">
               <Sparkles className="size-4 text-emerald-700 dark:text-emerald-400" />
               <span className="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">
-                Automatic Affix Decomposer
+                Word breakdown
               </span>
               {searchRes.morphology.aspect && (
                 <span className="rounded bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-amber-900 dark:bg-amber-950 dark:text-amber-300">
@@ -491,7 +491,7 @@ export const DictionaryView: React.FC = () => {
               )}
             </div>
             <span className="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300">
-              Stripped Root → {searchRes.morphology.root}
+              Root: {searchRes.morphology.root}
             </span>
           </div>
 
@@ -520,10 +520,10 @@ export const DictionaryView: React.FC = () => {
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-600 dark:text-slate-400">
             <Globe className="size-4 text-sky-600 dark:text-sky-400" />
-            Multi-Source External Tagalog Lookup {query.trim() ? `for "${query.trim()}"` : ''}
+            Look up on other sites {query.trim() ? `for "${query.trim()}"` : ''}
           </div>
           {loadingOnline && (
-            <span className="text-[11px] text-slate-400">Checking Wiktionary live...</span>
+            <span className="text-[11px] text-slate-400">Checking Wiktionary...</span>
           )}
         </div>
 
@@ -548,7 +548,7 @@ export const DictionaryView: React.FC = () => {
           <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50/50 p-3.5 text-xs dark:border-sky-900/50 dark:bg-sky-950/20">
             <div className="flex items-center justify-between">
               <span className="font-bold text-sky-900 dark:text-sky-300">
-                Wiktionary Live Tagalog Enrichment: &ldquo;{wiktionary.word}&rdquo;
+                From Wiktionary: &ldquo;{wiktionary.word}&rdquo;
               </span>
               <a
                 href={wiktionary.sourceUrl}
@@ -589,7 +589,7 @@ export const DictionaryView: React.FC = () => {
             <div className="flex items-center gap-2">
               <BookOpen className="size-4 text-emerald-700 dark:text-emerald-400" />
               <h2 className="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">
-                Root Word Family Tree — Root &ldquo;{searchRes.morphology?.root ?? query}&rdquo; ({familyList.length} forms)
+                Same root: &ldquo;{searchRes.morphology?.root ?? query}&rdquo; ({familyList.length})
               </h2>
             </div>
             <div className="grid gap-3 md:grid-cols-2">{familyList.map(renderEntryCard)}</div>
@@ -608,10 +608,10 @@ export const DictionaryView: React.FC = () => {
         {query.trim() && exactList.length === 0 && familyList.length === 0 && fuzzyList.length === 0 && (
           <div className="rounded-2xl border border-dashed border-ivory-300 bg-white p-8 text-center dark:border-slate-700 dark:bg-midnight-900">
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-              No direct local match for &ldquo;{query}&rdquo; yet.
+              Not in the offline dictionary yet: &ldquo;{query}&rdquo;.
             </p>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Use the 5 one-click external dictionary launchers above, then save it straight into your personal deck!
+              Try one of the dictionary links above, or add it to your own deck.
             </p>
             <button
               type="button"
@@ -622,7 +622,7 @@ export const DictionaryView: React.FC = () => {
               className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white"
             >
               <Plus className="size-3.5" />
-              Capture &ldquo;{query.trim()}&rdquo; as Custom Card
+              Add &ldquo;{query.trim()}&rdquo; to deck
             </button>
           </div>
         )}

@@ -17,7 +17,7 @@ export const MODULE_1: Module = {
     {
       id: 'm1-l1',
       moduleId: 'm1',
-      title: 'Crisp Vowels, Ng & Stress Minimal Pairs',
+      title: 'Vowels, Ng & Stress Pairs',
       subtitle: 'Read any Tagalog word out loud accurately and hear how stress flips meaning',
       estimatedMinutes: 6,
       conceptBlocks: [

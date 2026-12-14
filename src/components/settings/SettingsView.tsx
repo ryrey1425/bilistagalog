@@ -121,18 +121,18 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-14">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-          Settings, Audio, Backups & Optional AI Tutor
+        <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+          Settings
         </h1>
         <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-          100% of BilisTagalog&apos;s curriculum, exams, SRS deck, notes, and 980-entry dictionary work completely offline and keyless in your browser.
+          Everything works offline without an account or API key. Adjust display, audio, backups, or add an optional AI key below.
         </p>
       </div>
 
       {/* Linguistic & Grading Preferences */}
       <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
-        <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-          Linguistic & Display Defaults
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+          Display and grading
         </h2>
         <div className="mt-4 divide-y divide-ivory-200 dark:divide-slate-800">
           <div className="flex items-center justify-between gap-4 py-3">
@@ -217,8 +217,8 @@ export const SettingsView: React.FC = () => {
 
       {/* Audio & Web Speech API */}
       <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
-        <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-          Tagalog Speech Synthesis & Sound Effects
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+          Voice and sounds
         </h2>
 
         <div className="mt-4 space-y-4">
@@ -303,12 +303,12 @@ export const SettingsView: React.FC = () => {
       <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
         <div className="flex items-center gap-2">
           <ShieldCheck className="size-5 text-emerald-700 dark:text-emerald-400" />
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-            Local Persistence & Cross-Device Backup
+          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            Backups and saved data
           </h2>
         </div>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-          All SRS cards, XP, streaks, WPM history, exam reports, personal dictionary words, and Study Notes are stored locally in IndexedDB. Export anytime to move between devices.
+          Your flashcards, progress, exam results, notes, and voice recordings stay saved in this browser. Export a JSON file anytime to move them to another device.
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -389,12 +389,12 @@ export const SettingsView: React.FC = () => {
       <section className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-midnight-900">
         <div className="flex items-center gap-2">
           <Bot className="size-5 text-emerald-700 dark:text-emerald-400" />
-          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-            Optional BYOK AI Tagalog Tutor & Custom Drill Generator
+          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            AI tutor (optional)
           </h2>
         </div>
         <p className="mt-1 text-xs text-pretty text-slate-600 dark:text-slate-300">
-          Bring your own Gemini or OpenAI API key to unlock open-ended Tagalog coaching and on-demand custom topic drills. Your key stays strictly in your own browser&apos;s <code className="font-mono">localStorage</code> and is excluded from exported backups.
+          Add your own Gemini or OpenAI key if you want open-ended Tagalog chat or custom practice sets. Your key stays in your browser&apos;s <code className="font-mono">localStorage</code> and is never exported in backups.
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -426,7 +426,7 @@ export const SettingsView: React.FC = () => {
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-ivory-200 bg-ivory-50 p-4 dark:border-slate-800 dark:bg-midnight-950">
             <div className="text-xs font-bold uppercase text-slate-600 dark:text-slate-400">
-              Ask Your Tagalog Linguist
+              Ask a question
             </div>
             <div className="mt-2 max-h-48 space-y-2 overflow-y-auto text-xs">
               {tutorHistory.length === 0 ? (

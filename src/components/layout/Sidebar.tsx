@@ -59,44 +59,44 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
       id: 'dashboard',
       label: 'Home',
       icon: Home,
-      tone: 'text-teal-600 bg-teal-100/80 dark:bg-teal-950/70 dark:text-teal-300',
-      activeTone: 'bg-teal-500 border-teal-700 text-white',
+      tone: 'text-teal-700 bg-teal-100/80 dark:bg-teal-950/70 dark:text-teal-300',
+      activeTone: 'bg-teal-600 border-teal-800 text-white',
     },
     {
       id: 'learn',
-      label: 'Island Path',
+      label: 'Lessons',
       icon: Compass,
-      tone: 'text-emerald-600 bg-emerald-100/80 dark:bg-emerald-950/70 dark:text-emerald-300',
-      activeTone: 'bg-emerald-500 border-emerald-700 text-white',
+      tone: 'text-emerald-700 bg-emerald-100/80 dark:bg-emerald-950/70 dark:text-emerald-300',
+      activeTone: 'bg-emerald-600 border-emerald-800 text-white',
     },
     {
       id: 'voice-studio',
-      label: "Mahal's Voice",
+      label: 'Her Voice Notes',
       icon: Mic,
-      badge: voiceRecordings.length > 0 ? `${voiceRecordings.length} ♥` : 'NEW',
+      badge: voiceRecordings.length > 0 ? voiceRecordings.length : undefined,
       tone: 'text-rose-600 bg-rose-100/90 dark:bg-rose-950/70 dark:text-rose-300',
       activeTone: 'bg-rose-500 border-rose-700 text-white',
     },
     {
       id: 'fast-track',
-      label: '15-Min Quest',
+      label: 'Daily 15 Min',
       icon: Zap,
-      tone: 'text-amber-600 bg-amber-100/90 dark:bg-amber-950/70 dark:text-amber-300',
+      tone: 'text-amber-700 bg-amber-100/90 dark:bg-amber-950/70 dark:text-amber-300',
       activeTone: 'bg-amber-500 border-amber-700 text-white',
     },
     {
       id: 'exams',
       label: 'Games & Quizzes',
       icon: Gamepad2,
-      tone: 'text-orange-600 bg-orange-100/90 dark:bg-orange-950/70 dark:text-orange-300',
+      tone: 'text-orange-700 bg-orange-100/90 dark:bg-orange-950/70 dark:text-orange-300',
       activeTone: 'bg-orange-500 border-orange-700 text-white',
     },
     {
       id: 'roleplay',
-      label: 'Story Roleplay',
+      label: 'Roleplay',
       icon: MessageCircleHeart,
-      tone: 'text-sky-600 bg-sky-100/90 dark:bg-sky-950/70 dark:text-sky-300',
-      activeTone: 'bg-sky-500 border-sky-700 text-white',
+      tone: 'text-sky-700 bg-sky-100/90 dark:bg-sky-950/70 dark:text-sky-300',
+      activeTone: 'bg-sky-600 border-sky-800 text-white',
     },
   ];
 
@@ -106,10 +106,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     icon: React.FC<{ className?: string }>;
     badge?: string | number;
   }[] = [
-    { id: 'affix-lab', label: 'Affix Playground', icon: FlaskConical },
-    { id: 'srs', label: 'Flashcard Deck', icon: Layers, badge: dueCount > 0 ? dueCount : undefined },
+    { id: 'affix-lab', label: 'Word Builder', icon: FlaskConical },
+    { id: 'srs', label: 'Flashcards', icon: Layers, badge: dueCount > 0 ? dueCount : undefined },
     { id: 'dictionary', label: 'Dictionary', icon: BookOpen },
-    { id: 'notes', label: 'My Notebook', icon: BookMarked, badge: notes.length },
+    { id: 'notes', label: 'Notes', icon: BookMarked, badge: notes.length },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -121,7 +121,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   const content = (
     <div className="flex h-full flex-col justify-between overflow-y-auto bg-white px-3.5 py-4 dark:bg-midnight-900">
       <div>
-        {/* Cheerful Mascot Brand */}
         <div className="flex items-center justify-between pb-4">
           <button
             type="button"
@@ -130,11 +129,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
           >
             <TarsiMascot mood="happy" size="sm" />
             <div>
-              <div className="font-display text-xl font-bold leading-none text-slate-900 dark:text-slate-50">
+              <div className="font-display text-lg font-bold leading-none text-slate-900 dark:text-slate-50">
                 Bilis<span className="text-teal-600 dark:text-teal-400">Tagalog</span>
               </div>
-              <div className="mt-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                Play &amp; Speak Filipino!
+              <div className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Tagalog practice
               </div>
             </div>
           </button>
@@ -148,29 +147,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
           </button>
         </div>
 
-        {/* Playful Search Bar */}
         <button
           type="button"
           onClick={() => {
             onCloseMobile();
             openDictionaryModal('');
           }}
-          className="mb-4 flex w-full items-center justify-between rounded-2xl border-2 border-amber-200/80 bg-ivory-50 px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-teal-400 hover:text-slate-800 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-400"
+          className="mb-4 flex w-full items-center justify-between rounded-2xl border-2 border-amber-200/80 bg-ivory-50 px-3 py-2 text-xs font-medium text-slate-500 transition-colors hover:border-teal-400 hover:text-slate-800 dark:border-slate-700 dark:bg-midnight-950 dark:text-slate-400"
         >
           <span className="flex items-center gap-2">
             <Search className="size-3.5 text-teal-600 dark:text-teal-400" />
-            Look up any word...
+            Look up a word...
           </span>
-          <kbd className="rounded-lg bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 shadow-sm dark:bg-slate-800 dark:text-slate-300">
+          <kbd className="rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-500 shadow-sm dark:bg-slate-800 dark:text-slate-300">
             Ctrl K
           </kbd>
         </button>
 
-        {/* Section 1: Play & Learn */}
-        <div className="mb-1.5 px-2 text-[11px] font-extrabold uppercase text-amber-700/80 dark:text-amber-400/80">
-          Play &amp; Learn
+        <div className="mb-1.5 px-2 text-[11px] font-semibold uppercase text-slate-400">
+          Learn
         </div>
-        <nav className="space-y-1" aria-label="Play and learn navigation">
+        <nav className="space-y-1" aria-label="Learn navigation">
           {playItems.map((item) => {
             const Icon = item.icon;
             const active = route === item.id;
@@ -180,7 +177,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 type="button"
                 onClick={() => handleNav(item.id)}
                 className={cn(
-                  'flex w-full items-center justify-between rounded-2xl border-2 px-2.5 py-2 text-sm font-bold transition-all duration-150',
+                  'flex w-full items-center justify-between rounded-2xl border-2 px-2.5 py-2 text-sm font-semibold transition-all duration-150',
                   active
                     ? cn('border-b-4 shadow-sm', item.activeTone)
                     : 'border-transparent text-slate-700 hover:bg-ivory-100/80 dark:text-slate-200 dark:hover:bg-midnight-800/80'
@@ -200,12 +197,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 {item.badge !== undefined && (
                   <span
                     className={cn(
-                      'rounded-full px-2 py-0.5 text-[10px] font-extrabold',
+                      'rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums',
                       active
                         ? 'bg-white/25 text-white'
-                        : item.id === 'voice-studio'
-                          ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200'
-                          : 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200'
+                        : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200'
                     )}
                   >
                     {item.badge}
@@ -216,9 +211,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
           })}
         </nav>
 
-        {/* Section 2: Toolkit */}
-        <div className="mb-1.5 mt-4 px-2 text-[11px] font-extrabold uppercase text-slate-400">
-          Playground &amp; Tools
+        <div className="mb-1.5 mt-4 px-2 text-[11px] font-semibold uppercase text-slate-400">
+          Tools
         </div>
         <nav className="space-y-0.5" aria-label="Toolkit navigation">
           {toolItems.map((item) => {
@@ -230,7 +224,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 type="button"
                 onClick={() => handleNav(item.id)}
                 className={cn(
-                  'flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold transition-colors',
+                  'flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
                   active
                     ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/70 dark:text-teal-200'
                     : 'text-slate-600 hover:bg-ivory-100/70 dark:text-slate-300 dark:hover:bg-midnight-800/70'
@@ -241,7 +235,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                   <span className="truncate">{item.label}</span>
                 </span>
                 {item.badge !== undefined && (
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-900 tabular-nums dark:bg-amber-950 dark:text-amber-200">
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-900 tabular-nums dark:bg-amber-950 dark:text-amber-200">
                     {item.badge}
                   </span>
                 )}
@@ -251,14 +245,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
         </nav>
       </div>
 
-      {/* Friendly Quick Controls */}
+      {/* Simple Preferences Box */}
       <div className="mt-4 space-y-2 rounded-2xl border-2 border-amber-200/70 bg-ivory-50 p-2.5 dark:border-slate-800 dark:bg-midnight-950">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
-            Quick Switches
+          <span className="text-[10px] font-semibold uppercase text-slate-500 dark:text-slate-400">
+            Display
           </span>
-          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-rose-500">
-            <Heart className="size-2.5 fill-current" /> {voiceRecordings.length} clips
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-rose-600 dark:text-rose-300">
+            <Heart className="size-2.5 fill-current" /> {voiceRecordings.length} voice
           </span>
         </div>
 
@@ -271,28 +265,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
               })
             }
             className={cn(
-              'flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition-colors',
+              'flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-colors',
               settings.diacriticMode === 'learner'
                 ? 'border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200'
                 : 'border-amber-200/70 bg-white text-slate-600 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-300'
             )}
           >
             <Type className="size-3" />
-            {settings.diacriticMode === 'learner' ? 'á Stress' : 'Plain'}
+            {settings.diacriticMode === 'learner' ? 'Accents on' : 'Plain text'}
           </button>
 
           <button
             type="button"
             onClick={() => updateSettings({ colorGrammar: !settings.colorGrammar })}
             className={cn(
-              'flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition-colors',
+              'flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-colors',
               settings.colorGrammar
                 ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200'
                 : 'border-amber-200/70 bg-white text-slate-600 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-300'
             )}
           >
             <Palette className="size-3" />
-            {settings.colorGrammar ? 'Colors' : 'Hard'}
+            {settings.colorGrammar ? 'Colors on' : 'No colors'}
           </button>
 
           <button
@@ -302,10 +296,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 registerMode: settings.registerMode === 'colloquial' ? 'formal' : 'colloquial',
               })
             }
-            className="flex items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+            className="flex items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
           >
             <Sparkles className="size-3 text-amber-500" />
-            {settings.registerMode === 'colloquial' ? 'Street' : 'Formal'}
+            {settings.registerMode === 'colloquial' ? 'Casual' : 'Formal'}
           </button>
 
           <button
@@ -313,9 +307,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             onClick={() =>
               updateSettings({ speechRate: settings.speechRate === 1.0 ? 0.75 : 1.0 })
             }
-            className="flex items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 font-mono text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+            className="flex items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 font-mono text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
           >
-            {settings.speechRate === 0.75 ? '🐢 0.75x' : '⚡ 1.0x'}
+            {settings.speechRate === 0.75 ? '0.75x slow' : '1.0x'}
           </button>
         </div>
 
@@ -323,11 +317,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
           <button
             type="button"
             onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
-            className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+            className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
           >
             {settings.soundEnabled ? (
               <>
-                <Volume2 className="size-3 text-teal-600" /> SFX
+                <Volume2 className="size-3 text-teal-600" /> Sound
               </>
             ) : (
               <>
@@ -341,15 +335,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
               updateSettings({ theme: settings.theme === 'dark' ? 'light' : 'dark' })
             }
             aria-label="Toggle dark or light mode"
-            className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
+            className="flex flex-1 items-center justify-center gap-1 rounded-xl border border-amber-200/70 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-midnight-900 dark:text-slate-200"
           >
             {settings.theme === 'dark' ? (
               <>
-                <Sun className="size-3 text-amber-400" /> Sunny
+                <Sun className="size-3 text-amber-400" /> Light
               </>
             ) : (
               <>
-                <Moon className="size-3 text-indigo-500" /> Night
+                <Moon className="size-3 text-indigo-500" /> Dark
               </>
             )}
           </button>

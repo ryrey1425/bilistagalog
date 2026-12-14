@@ -159,21 +159,21 @@ export const SRSReviewView: React.FC = () => {
     <div className="mx-auto max-w-5xl space-y-6 pb-12">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Adaptive SRS Typing Deck
+          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+            Flashcards
           </h1>
           <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            SM-2/FSRS-inspired active typing recall with root mastery tracking and Leech rescue (3+ misses). Use keys <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Enter</kbd> and <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">1–4</kbd> hands-free.
+            Type answers from memory right before you forget them. Cards missed 3+ times are flagged as leeches so you can drill them separately. Press <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Enter</kbd> and <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">1–4</kbd>.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowAddForm((s) => !s)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-600"
         >
           <Plus className="size-4" />
-          Add Custom Card
+          Add card
         </button>
       </div>
 
@@ -184,7 +184,7 @@ export const SRSReviewView: React.FC = () => {
           className="grid gap-3 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:grid-cols-2 dark:border-emerald-900/60 dark:bg-midnight-900"
         >
           <div className="sm:col-span-2 text-sm font-bold text-slate-900 dark:text-slate-100">
-            Create Custom Tagalog SRS Typing Card
+            New flashcard
           </div>
           <input
             required
@@ -399,14 +399,14 @@ export const SRSReviewView: React.FC = () => {
               <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm dark:border-emerald-900/60 dark:bg-midnight-900">
                 <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                   <Layers className="size-5" />
-                  <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                    Due Queue ({dueCards.length} cards)
+                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+                    Due today ({dueCards.length})
                   </h2>
                 </div>
                 <p className="mt-1.5 text-xs text-pretty text-slate-600 dark:text-slate-300">
                   {dueCards.length > 0
-                    ? 'Active typing reviews scheduled right before your memory curve drops.'
-                    : 'All caught up for now! You can still run a bonus refresher across your entire deck.'}
+                    ? 'Cards scheduled for review right before you forget them.'
+                    : 'All caught up for now. You can still do a quick bonus round.'}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {dueCards.length > 0 ? (
@@ -433,12 +433,12 @@ export const SRSReviewView: React.FC = () => {
               <div className="rounded-2xl border border-rose-200/80 bg-white p-6 shadow-sm dark:border-rose-900/50 dark:bg-midnight-900">
                 <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400">
                   <AlertTriangle className="size-5" />
-                  <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                    Leech Rescue ({leechCards.length} flagged)
+                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+                    Tricky cards / Leeches ({leechCards.length})
                   </h2>
                 </div>
                 <p className="mt-1.5 text-xs text-pretty text-slate-600 dark:text-slate-300">
-                  Cards missed 3+ times are automatically flagged as Leeches for focused root & affix repair.
+                  Cards missed 3 or more times show up here so you can practice them on their own.
                 </p>
                 <div className="mt-4">
                   <button
@@ -448,8 +448,8 @@ export const SRSReviewView: React.FC = () => {
                     className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100 disabled:opacity-50 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
                   >
                     {leechCards.length > 0
-                      ? `Drill ${leechCards.length} Leech Cards`
-                      : 'Zero Leeches — Clean Deck!'}
+                      ? `Practice ${leechCards.length} tricky cards`
+                      : 'None flagged right now'}
                   </button>
                 </div>
               </div>

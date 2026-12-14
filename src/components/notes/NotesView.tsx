@@ -126,11 +126,11 @@ export const NotesView: React.FC = () => {
     <div className="mx-auto max-w-6xl space-y-5 pb-12">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
-            Personal Tagalog Study Notebook
+          <h1 className="font-display text-2xl font-bold text-balance text-slate-900 sm:text-3xl dark:text-slate-50">
+            Study notes
           </h1>
           <p className="mt-1 text-sm text-pretty text-slate-600 dark:text-slate-300">
-            Capture your own explanations, root families, and street expressions as you study—stored locally in IndexedDB and included in JSON backups. Press <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Alt+N</kbd> anywhere for your quick scratchpad!
+            Jot down grammar rules, phrases, or tips from your partner as you go. Saved in your browser and included in JSON backups. Press <kbd className="rounded bg-ivory-200 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">Alt+N</kbd> anywhere for the quick notepad.
           </p>
         </div>
 
@@ -217,7 +217,7 @@ export const NotesView: React.FC = () => {
               <div className="rounded-xl border border-dashed border-ivory-300 p-6 text-center dark:border-slate-700">
                 <BookMarked className="mx-auto size-6 text-slate-400" />
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                  No notes found. Start capturing Tagalog insights!
+                  No notes found yet.
                 </p>
               </div>
             )}
@@ -289,7 +289,7 @@ export const NotesView: React.FC = () => {
                     {title}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Click any Tagalog word below to open the morphological breakdown & audio popover:
+                    Click any Tagalog word below to see its breakdown and hear it:
                   </p>
                   <div className="space-y-2 rounded-xl bg-ivory-50 p-4 text-sm leading-relaxed dark:bg-midnight-950">
                     {content.split('\n').map((line, i) => (
@@ -334,10 +334,10 @@ export const NotesView: React.FC = () => {
             <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-ivory-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-midnight-900">
               <BookMarked className="size-8 text-emerald-700 dark:text-emerald-400" />
               <h2 className="mt-3 text-base font-bold text-slate-900 dark:text-slate-100">
-                Create your first Tagalog study note
+                Write your first note
               </h2>
               <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">
-                Use templates for grammar patterns, root word families, or real phrases you want to master.
+                Pick a template above or start a blank note for grammar rules, roots, or everyday phrases.
               </p>
               <button
                 type="button"

@@ -276,10 +276,10 @@ export const LessonView: React.FC<LessonViewProps> = ({ lessonId }) => {
             >
               <BookOpen className="size-4 text-emerald-700 dark:text-emerald-400" />
               <div>
-                <span className="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">
-                  Linguistic Deep-Dive · Beyond the Basics
+                <span className="text-[11px] font-semibold uppercase text-emerald-700 dark:text-emerald-400">
+                  Why it works this way
                 </span>
-                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
                   {deepDive.title}
                 </h2>
               </div>
@@ -408,10 +408,10 @@ export const LessonView: React.FC<LessonViewProps> = ({ lessonId }) => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
-              🔊 Tap to Hear &amp; Decode Examples
+              Examples
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Click any Tagalog word for root/affix breakdown — or tap the pink mic so your girlfriend can record her real voice!
+              Click any Tagalog word to inspect it, or tap the mic to record her voice over it.
             </p>
           </div>
         </div>

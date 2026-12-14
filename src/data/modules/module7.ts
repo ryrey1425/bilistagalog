@@ -17,7 +17,7 @@ export const MODULE_7: Module = {
     {
       id: 'm7-l1',
       moduleId: 'm7',
-      title: 'The Linker Glue (na / -ng / -g) & Three Negators',
+      title: 'Linkers (na / -ng) & Three Negators',
       subtitle: 'Never confuse hindi, wala, and huwag—and link any adjective or clause cleanly',
       estimatedMinutes: 8,
       conceptBlocks: [

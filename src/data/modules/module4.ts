@@ -17,7 +17,7 @@ export const MODULE_4: Module = {
     {
       id: 'm4-l1',
       moduleId: 'm4',
-      title: 'The -in Object-Focus Engine & Marker Flip',
+      title: '-in Object-Focus Verbs & the Marker Flip',
       subtitle: 'Move from "Kumain ako ng mangga" to native "Kinain ko ang mangga"',
       estimatedMinutes: 8,
       conceptBlocks: [

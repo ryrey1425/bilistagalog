@@ -107,7 +107,7 @@ export const ExamReportView: React.FC<ExamReportViewProps> = ({ result, onBack }
                     : 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-300'
                 )}
               >
-                {result.passed ? 'Passed · Mastery Achieved' : 'Diagnostic Complete · Ready to Remediate'}
+                {result.passed ? 'Passed' : 'Finished · Review missed items'}
               </span>
               {result.strictMode && (
                 <span className="rounded bg-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">

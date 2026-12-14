@@ -17,7 +17,7 @@ export const MODULE_2: Module = {
     {
       id: 'm2-l1',
       moduleId: 'm2',
-      title: 'The Three Marker Triads: Ang / Ng / Sa',
+      title: 'Ang, Ng, and Sa Markers',
       subtitle: 'Common nouns vs. personal names—one table unlocks every sentence',
       estimatedMinutes: 7,
       conceptBlocks: [

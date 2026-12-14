@@ -163,7 +163,7 @@ export const DictionaryModal: React.FC = () => {
           ))}
           {combined.length === 0 && (
             <div className="px-4 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
-              No local entry matched &ldquo;{query}&rdquo;. Launch an external Tagalog reference below!
+              No offline match for &ldquo;{query}&rdquo;. Try one of the links below.
             </div>
           )}
         </div>

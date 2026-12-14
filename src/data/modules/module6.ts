@@ -183,7 +183,7 @@ export const MODULE_6: Module = {
     {
       id: 'm6-l2',
       moduleId: 'm6',
-      title: 'Jeepney Mastery & Street Directions',
+      title: 'Riding Jeepneys & Street Directions',
       subtitle: 'Pay fares, call stops, and navigate kanan, kaliwa, and diretso like a local',
       estimatedMinutes: 7,
       conceptBlocks: [
