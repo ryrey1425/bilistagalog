@@ -19,10 +19,25 @@ import { WordPopover } from './components/shared/WordPopover';
 import { NotesDrawer } from './components/shared/NotesDrawer';
 import { VoiceRecorderModal } from './components/shared/VoiceRecorderModal';
 import { ConfettiBurst } from './components/shared/ConfettiBurst';
+import { getDueCards } from './engine/srs';
+import type { RouteName } from './types';
+import { cn } from './utils/cn';
+
+const PRACTICE_ROUTES: Set<RouteName> = new Set([
+  'exams',
+  'srs',
+  'roleplay',
+  'affix-lab',
+  'fast-track',
+]);
+
+const DICT_ROUTES: Set<RouteName> = new Set(['dictionary', 'notes']);
 
 const AppShell: React.FC = () => {
-  const { route, routeParam, toastMessage, confettiTrigger } = useApp();
+  const { route, routeParam, navigate, srsCards, notes, toastMessage, confettiTrigger } = useApp();
   const [showConfetti, setShowConfetti] = useState(false);
+
+  const dueCount = getDueCards(srsCards).length;
 
   useEffect(() => {
     if (confettiTrigger === 0) return;
@@ -30,6 +45,19 @@ const AppShell: React.FC = () => {
     const t = window.setTimeout(() => setShowConfetti(false), 1200);
     return () => window.clearTimeout(t);
   }, [confettiTrigger]);
+
+  const practiceTabs: { id: RouteName; label: string }[] = [
+    { id: 'exams', label: 'Quizzes & Games' },
+    { id: 'srs', label: dueCount > 0 ? `Flashcards (${dueCount})` : 'Flashcards' },
+    { id: 'roleplay', label: 'Conversations' },
+    { id: 'affix-lab', label: 'Word Builder' },
+    { id: 'fast-track', label: 'Daily 15m' },
+  ];
+
+  const dictTabs: { id: RouteName; label: string }[] = [
+    { id: 'dictionary', label: 'Dictionary' },
+    { id: 'notes', label: `My Notes (${notes.length})` },
+  ];
 
   const renderMainView = () => {
     switch (route) {
@@ -64,7 +92,53 @@ const AppShell: React.FC = () => {
     <div className="spatial-backdrop relative min-h-dvh text-[#1D1D1F] dark:text-[#F5F5F7]">
       <FloatingHeader />
 
-      <main className="mx-auto max-w-[1160px] px-4 pb-28 pt-20 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[960px] px-4 pb-28 pt-20 sm:px-6 lg:px-8">
+        {/* Clean Segmented Sub-Navigation inside Practice Hub */}
+        {PRACTICE_ROUTES.has(route) && (
+          <div className="mb-6 flex justify-center">
+            <div className="liquid-glass-pill inline-flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1">
+              {practiceTabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => navigate(t.id)}
+                  className={cn(
+                    'whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-all',
+                    route === t.id
+                      ? 'bg-[#0071E3] text-white shadow-sm dark:bg-white/[0.18] dark:text-white'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Clean Segmented Sub-Navigation inside Dictionary & Notes Hub */}
+        {DICT_ROUTES.has(route) && (
+          <div className="mb-6 flex justify-center">
+            <div className="liquid-glass-pill inline-flex gap-1 rounded-full p-1">
+              {dictTabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => navigate(t.id)}
+                  className={cn(
+                    'whitespace-nowrap rounded-full px-4 py-1.5 text-[12px] font-semibold transition-all',
+                    route === t.id
+                      ? 'bg-[#0071E3] text-white shadow-sm dark:bg-white/[0.18] dark:text-white'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-white'
+                  )}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {renderMainView()}
       </main>
 

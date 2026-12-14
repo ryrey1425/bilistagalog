@@ -121,11 +121,11 @@ export const LessonView: React.FC<LessonViewProps> = ({ lessonId }) => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => navigate('learn')}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#409CFF]"
+          onClick={() => navigate('dashboard')}
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071E3] hover:underline dark:text-[#66B2FF]"
         >
           <ArrowLeft className="size-3.5" />
-          Unit {mod.number}: {mod.title}
+          Back to Path
         </button>
 
         <div className="flex items-center gap-2">
