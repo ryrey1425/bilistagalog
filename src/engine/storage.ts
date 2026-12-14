@@ -13,9 +13,10 @@ import { INITIAL_STARTER_CARDS } from './srs';
 
 const SCHEMA_VERSION = 1;
 const SETTINGS_LS_KEY = 'bilistagalog_settings_v1';
+const SPATIAL_THEME_MIGRATED_KEY = 'bilistagalog_spatial_dark_v1';
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  theme: 'light',
+  theme: 'dark',
   diacriticMode: 'learner',
   colorGrammar: true,
   registerMode: 'colloquial',
@@ -107,8 +108,18 @@ export const db = new BilisTagalogDB();
 export function loadSettingsSync(): UserSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_LS_KEY);
-    if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<UserSettings>) };
+    if (!raw) {
+      localStorage.setItem(SPATIAL_THEME_MIGRATED_KEY, '1');
+      return DEFAULT_SETTINGS;
+    }
+    const parsed = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<UserSettings>) };
+    if (!localStorage.getItem(SPATIAL_THEME_MIGRATED_KEY)) {
+      localStorage.setItem(SPATIAL_THEME_MIGRATED_KEY, '1');
+      const migrated: UserSettings = { ...parsed, theme: 'dark' };
+      localStorage.setItem(SETTINGS_LS_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    return parsed;
   } catch {
     return DEFAULT_SETTINGS;
   }

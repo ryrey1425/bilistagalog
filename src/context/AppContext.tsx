@@ -172,10 +172,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [settings.theme]);
 
-  // Hydrate from IndexedDB
+  // Hydrate from IndexedDB, then auto-merge any voice pack bundled in public/voices/mahal-pack.json
   useEffect(() => {
     let mounted = true;
-    void loadAllState().then((data) => {
+    void loadAllState().then(async (data) => {
       if (!mounted) return;
       setSettings(data.settings);
       setProgress(data.progress);
@@ -185,6 +185,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setNotes(data.notes);
       setVoiceRecordings(data.voiceRecordings);
       setIsHydrated(true);
+
+      try {
+        const res = await fetch('./voices/mahal-pack.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const json = (await res.json()) as
+          | VoiceLessonRecording[]
+          | { recordings?: VoiceLessonRecording[] };
+        const bundled = Array.isArray(json) ? json : json.recordings ?? [];
+        if (!mounted || bundled.length === 0) return;
+
+        const existingIds = new Set(data.voiceRecordings.map((v) => v.id));
+        const additions = bundled.filter(
+          (v) => v && v.id && v.audioDataUrl && !existingIds.has(v.id)
+        );
+        if (additions.length > 0) {
+          const merged = [...additions, ...data.voiceRecordings].sort(
+            (a, b) => b.createdAt - a.createdAt
+          );
+          setVoiceRecordings(merged);
+          await persistVoiceRecordingsBulk(additions);
+        }
+      } catch {
+        // Offline or no bundled voice pack yet — graceful no-op
+      }
     });
     return () => {
       mounted = false;

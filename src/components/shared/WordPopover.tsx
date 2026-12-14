@@ -97,7 +97,7 @@ export const WordPopover: React.FC = () => {
       role="dialog"
       aria-label={`Word breakdown for ${wordPopover.word}`}
       style={{ top, left, width: popWidth }}
-      className="fixed z-50 rounded-xl border border-ivory-300 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-midnight-900"
+      className="liquid-glass-pill fixed z-50 rounded-[20px] p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div>

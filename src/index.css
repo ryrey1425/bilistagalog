@@ -11,33 +11,120 @@
   }
 
   body {
-    @apply bg-ivory-50 font-sans text-[#1D1D1F] dark:bg-midnight-950 dark:text-[#F5F5F7];
+    @apply bg-ivory-50 font-sans text-[#1D1D1F] dark:bg-[#06070B] dark:text-[#F5F5F7];
   }
+}
+
+/* Spatial ambient light canvas so Liquid Glass surfaces refract real luminance */
+.spatial-backdrop {
+  background-color: #f7f8fa;
+  background-image:
+    radial-gradient(60% 45% at 14% 4%, rgba(0, 113, 227, 0.07), transparent 62%),
+    radial-gradient(48% 40% at 86% 18%, rgba(255, 45, 85, 0.055), transparent 60%),
+    radial-gradient(50% 42% at 50% 96%, rgba(88, 86, 214, 0.05), transparent 62%);
+}
+
+.dark .spatial-backdrop {
+  background-color: #06070b;
+  background-image:
+    radial-gradient(58% 44% at 16% 6%, rgba(10, 132, 255, 0.19), transparent 64%),
+    radial-gradient(48% 42% at 84% 24%, rgba(255, 45, 85, 0.14), transparent 62%),
+    radial-gradient(52% 46% at 48% 88%, rgba(88, 86, 214, 0.13), transparent 66%);
 }
 
 @layer components {
+  /* Liquid Glass elevated card */
   .apple-card {
-    @apply rounded-[20px] border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03),0_6px_20px_rgba(0,0,0,0.025)] dark:border-white/[0.08] dark:bg-[#1C1C1E] dark:shadow-none;
+    @apply rounded-[24px] border border-black/[0.07] bg-white/75 shadow-[0_12px_34px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl dark:border-white/[0.11] dark:bg-white/[0.055] dark:shadow-[0_22px_50px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.16)];
   }
 
   .apple-card-hover {
-    @apply transition-all duration-200 hover:border-black/[0.1] hover:shadow-[0_2px_6px_rgba(0,0,0,0.05),0_12px_28px_rgba(0,0,0,0.05)] dark:hover:border-white/[0.14] dark:hover:bg-[#232326];
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-black/[0.13] hover:bg-white/90 hover:shadow-[0_18px_42px_rgba(15,23,42,0.1)] dark:hover:border-white/[0.2] dark:hover:bg-white/[0.085] dark:hover:shadow-[0_26px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.24)];
+  }
+
+  /* Floating iOS 26 / visionOS Liquid Glass pill container */
+  .liquid-glass-pill {
+    @apply border border-black/[0.08] bg-white/75 shadow-[0_14px_38px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-2xl dark:border-white/[0.16] dark:bg-[#141724]/75 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.24)];
   }
 
   .apple-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-150 hover:bg-[#0077ED] active:scale-[0.98] disabled:opacity-40 dark:bg-[#0A84FF] dark:hover:bg-[#3399FF];
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0071E3] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_6px_20px_rgba(0,113,227,0.32),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-150 hover:bg-[#0077ED] active:scale-[0.97] disabled:opacity-40 dark:bg-[#0A84FF] dark:shadow-[0_6px_22px_rgba(10,132,255,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] dark:hover:bg-[#3399FF];
   }
 
   .apple-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black/[0.05] px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition-all duration-150 hover:bg-black/[0.09] active:scale-[0.98] disabled:opacity-40 dark:bg-white/[0.1] dark:text-[#F5F5F7] dark:hover:bg-white/[0.16];
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-black/[0.08] bg-black/[0.045] px-4 py-2 text-[13px] font-medium text-[#1D1D1F] backdrop-blur-md transition-all duration-150 hover:bg-black/[0.08] active:scale-[0.97] disabled:opacity-40 dark:border-white/[0.12] dark:bg-white/[0.08] dark:text-[#F5F5F7] dark:hover:bg-white/[0.14];
   }
 
   .apple-pill-get {
-    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#0071E3]/[0.1] px-3.5 py-1 text-[12px] font-semibold text-[#0071E3] transition-colors hover:bg-[#0071E3]/[0.17] dark:bg-[#0A84FF]/20 dark:text-[#409CFF] dark:hover:bg-[#0A84FF]/30;
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#0071E3]/[0.11] px-3.5 py-1 text-[12px] font-semibold text-[#0071E3] transition-colors hover:bg-[#0071E3]/[0.18] dark:bg-[#0A84FF]/20 dark:text-[#66B2FF] dark:hover:bg-[#0A84FF]/30;
   }
 }
 
-/* Subtle macOS-style scrollbars */
+/* 3D Interactive Flip Card */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* GPU-composited acoustic equalizer bars */
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-bar {
+  transform-origin: center;
+  animation: wave-pulse 1.5s ease-in-out infinite;
+}
+
+.audio-bar-active {
+  transform-origin: center;
+  animation: wave-pulse 0.62s ease-in-out infinite;
+}
+
+/* Spatial staggered entrance */
+@keyframes spatial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.spatial-enter {
+  animation: spatial-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Thin macOS-style scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -48,32 +135,32 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-black/[0.14] dark:bg-white/[0.18];
+  @apply rounded-full bg-black/[0.15] dark:bg-white/[0.18];
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-black/[0.24] dark:bg-white/[0.28];
+  @apply bg-black/[0.25] dark:bg-white/[0.3];
 }
 
 /* Color-coded grammar highlights (linguistic alignment only, on Tagalog sentences) */
 .grammar-focus {
-  @apply text-emerald-700 dark:text-emerald-400 underline decoration-emerald-500/45 decoration-[1.5px] underline-offset-4;
+  @apply text-emerald-700 dark:text-emerald-400 underline decoration-emerald-400/55 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-nonfocus {
-  @apply text-[#0071E3] dark:text-[#409CFF] underline decoration-[#0071E3]/45 decoration-[1.5px] underline-offset-4;
+  @apply text-[#0071E3] dark:text-[#5AC8FA] underline decoration-[#5AC8FA]/55 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-direction {
-  @apply text-amber-700 dark:text-amber-400 underline decoration-amber-500/45 decoration-[1.5px] underline-offset-4;
+  @apply text-amber-700 dark:text-amber-300 underline decoration-amber-400/55 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-enclitic {
-  @apply text-violet-700 dark:text-violet-400 underline decoration-violet-500/45 decoration-[1.5px] underline-offset-4;
+  @apply text-violet-700 dark:text-violet-300 underline decoration-violet-400/55 decoration-[1.5px] underline-offset-4;
 }
 
 .grammar-linker {
-  @apply text-rose-600 dark:text-rose-400 underline decoration-rose-500/45 decoration-[1.5px] underline-offset-4;
+  @apply text-rose-600 dark:text-rose-400 underline decoration-rose-400/55 decoration-[1.5px] underline-offset-4;
 }
 
 @keyframes confetti-fall {

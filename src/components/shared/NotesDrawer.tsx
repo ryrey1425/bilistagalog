@@ -72,9 +72,9 @@ export const NotesDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-slate-950/35">
+    <div className="fixed inset-0 z-40 flex justify-end bg-black/45 backdrop-blur-sm">
       <div
-        className="flex h-dvh w-full max-w-md flex-col border-l border-ivory-300 bg-ivory-50 shadow-2xl dark:border-slate-800 dark:bg-midnight-900"
+        className="flex h-dvh w-full max-w-md flex-col border-l border-black/[0.08] bg-white/90 shadow-2xl backdrop-blur-2xl dark:border-white/[0.12] dark:bg-[#10121B]/90"
         role="dialog"
         aria-label="Personal Study Notes Scratchpad"
       >
